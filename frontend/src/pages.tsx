@@ -1,3 +1,4 @@
+import { HeroArt } from "./hero";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import type { BuiltTx } from "usance-lib";
 import { feeOf, type DeedLock, type ListedDeed } from "usance-lib";
@@ -96,55 +97,81 @@ function Bar({ pct }: { pct: number }) {
 export function Landing() {
   return (
     <>
-      <section className="hero">
-        <p className="eyebrow">Cardano preprod · built on the Contracts Library</p>
-        <h1>
-          A vesting lock you can <em>sell</em>.
-        </h1>
-        <p className="lede">
-          Today a vesting lock pays one named person, and only that person. Usance wraps the lock in a deed. Whoever holds the deed claims what has vested. Sell the deed and the buyer takes over the claim, on chain, with no one's permission.
-        </p>
-        <div className="cta">
-          <a className="btn primary" href="#/board">
-            See deeds for sale
-          </a>
-          <a className="btn" href="#/how">
-            How it works
-          </a>
+      <section className="hero-wrap" aria-label="Usance">
+        <HeroArt />
+        <div className="hero">
+          <p className="eyebrow">Cardano preprod · built on the Contracts Library</p>
+          <h1>
+            A vesting lock you can <em>sell</em>.
+          </h1>
+          <p className="lede">
+            Today a vesting lock pays one named person, and only that person. Usance wraps the lock in a deed. Whoever holds the deed claims what has vested. Sell the deed and the buyer takes over the claim, on chain, with no one's permission.
+          </p>
+          <div className="cta">
+            <a className="btn primary" href="#/board">
+              See deeds for sale
+            </a>
+            <a className="btn" href="#/how">
+              How it works
+            </a>
+          </div>
+        </div>
+        <div className="stats">
+          <div>
+            <b>1</b>
+            <span>transaction to buy a claim</span>
+          </div>
+          <div>
+            <b>9</b>
+            <span>invariants written and tested</span>
+          </div>
+          <div>
+            <b>13</b>
+            <span>attacks refused by the scripts</span>
+          </div>
+          <div>
+            <b>0</b>
+            <span>parties you have to trust</span>
+          </div>
         </div>
       </section>
       <section className="steps" aria-label="The deal in three steps">
         <article>
-          <span className="mono">01</span>
+          <span className="num">01</span>
           <h3>Lock</h3>
           <p>Vest tokens or ADA on the library's linear schedule. The lock is bound to one deed name and cannot be claimed any other way.</p>
         </article>
         <article>
-          <span className="mono">02</span>
+          <span className="num">02</span>
           <h3>Sell</h3>
           <p>List the deed at a price. A buyer pays the seller and the fee in one transaction, or nothing moves.</p>
         </article>
         <article>
-          <span className="mono">03</span>
+          <span className="num">03</span>
           <h3>Claim</h3>
           <p>The new holder claims the vested part as it unlocks. The old holder can no longer touch it.</p>
         </article>
       </section>
       <section className="split">
-        <div>
+        <div className="card panel">
           <h2>What the chain enforces</h2>
           <ul className="ticks">
             <li>One deed releases exactly one lock. Holding deed A never opens lock B.</li>
             <li>A sale pays the seller at least the price minus the fee, and the fee address at least the fee.</li>
             <li>Pausing blocks new deeds and sales. It never traps a deed or a claim.</li>
-            <li>Every one of these rules has a refused transaction on preprod beside the one that passes. See the <a href="#/proof">proof page</a>.</li>
+            <li>
+              Every one of these rules has a refused transaction on preprod beside the one that passes. See the <a href="#/proof">proof page</a>.
+            </li>
           </ul>
         </div>
-        <div className="card">
+        <div className="card panel risk-card">
           <h3>What a buyer should read</h3>
-          <p>
-            The locker keeps the library's right to recover the unvested remainder after the recovery time. Every deed shows that time in red. A deed with a recovery date close to its end is worth less than one with a long margin.
+          <p className="lede small">
+            The locker keeps the library's right to recover the unvested remainder after the recovery time. Every deed shows that time in amber. A deed with a recovery date close to its end is worth less than one with a long margin.
           </p>
+          <a className="btn" href="#/how">
+            Read the rules
+          </a>
         </div>
       </section>
     </>

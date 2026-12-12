@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { AppProvider, useApp } from "./state";
 import { Board, DeedPage, How, Issue, Landing, Mine, Proof, Start } from "./pages";
 import { short } from "./chain";
+import { Logo } from "./hero";
 
 function useRoute(): string[] {
   const read = () => location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
@@ -23,8 +24,9 @@ function Nav({ here }: { here: string }) {
     </a>
   );
   return (
-    <header className="nav">
+    <header className="nav-bar"><div className="nav">
       <a className="brand" href="#/">
+        <Logo />
         Usance
       </a>
       <nav aria-label="Main">
@@ -37,7 +39,7 @@ function Nav({ here }: { here: string }) {
       <a className="wallet" href="#/start">
         {session ? <span className="mono">{short(session.address, 6)}</span> : "Get started"}
       </a>
-    </header>
+    </div></header>
   );
 }
 
@@ -91,7 +93,22 @@ function Shell() {
   );
 }
 
+function useGlow() {
+  useEffect(() => {
+    const on = (e: PointerEvent) => {
+      const el = (e.target as HTMLElement | null)?.closest<HTMLElement>(".card, .steps article");
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    window.addEventListener("pointermove", on);
+    return () => window.removeEventListener("pointermove", on);
+  }, []);
+}
+
 export function App() {
+  useGlow();
   return (
     <AppProvider>
       <a className="skip" href="#main">
