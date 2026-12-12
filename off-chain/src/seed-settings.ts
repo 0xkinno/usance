@@ -62,7 +62,7 @@ export async function seedSettings(): Promise<void> {
     return built.txHash;
   };
   const waitUntil = async (t: number) => {
-    while ((await chainTime(A.provider)) <= t + 1000) await new Promise((r) => setTimeout(r, 5000));
+    while ((await chainTime(A.provider)) <= t + 45_000) await new Promise((r) => setTimeout(r, 5000));
   };
   const change = async (key: string, what: string, edit: (t: Awaited<ReturnType<typeof settings.read>>["terms"]) => Awaited<ReturnType<typeof settings.read>>["terms"]) => {
     if (done(`${key}-apply`)) return;
@@ -71,6 +71,8 @@ export async function seedSettings(): Promise<void> {
       const p = await settings.propose(edit(state.terms));
       await land(`${key}-propose`, `${what} (propose)`, p.built);
       await waitUntil(p.applyAfter);
+    } else {
+      await waitUntil(state.pending.applyAfter);
     }
     await land(`${key}-apply`, `${what} (apply)`, await settings.apply());
   };

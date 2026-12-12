@@ -115,5 +115,23 @@
     "reason": "Spend[1] failed: Error evaluated script: b9c4d818e5d80e744c0dfa4c055393da292a5a55ff8624839b6713a5 spent budget: { mem: 230299, steps: 88919000 }",
     "tx": "73b92282848edda55f96dc9922419a44243b81dcf1a584aab65cb041b9c8f2e2",
     "at": "2026-12-12T17:23:23.148Z"
+  },
+  {
+    "id": "buy-while-paused",
+    "rule": "M2",
+    "goal": "Buy a listed deed while the protocol is paused",
+    "refusedBy": "scripts",
+    "reason": "Spend[0] failed: Error evaluated script: b9c4d818e5d80e744c0dfa4c055393da292a5a55ff8624839b6713a5 spent budget: { mem: 142807, steps: 49578335 }",
+    "tx": "9d39669b85ce09548a9482cf0ff0322d4431987fb0c28f2f0f7972cc695d61ec",
+    "at": "2026-12-12T21:48:34.552Z"
+  },
+  {
+    "id": "issue-while-paused",
+    "rule": "I8",
+    "goal": "Issue a new deed while the protocol is paused",
+    "refusedBy": "scripts",
+    "reason": "Mint[0] failed: Error evaluated script: 64489fbac4dbdb3346ab507d110f02e4b9184cae5b45fc947d9b5741 spent budget: { mem: 302687, steps: 110807811 }",
+    "tx": "dffe53be850fb571e9956d2656da90d7e2d549d37ce2afcd54e67d8524bc63f8",
+    "at": "2026-12-12T21:50:02.261Z"
   }
 ]

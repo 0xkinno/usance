@@ -278,8 +278,16 @@ export async function topupOnDevnet(
   ada: string,
 ): Promise<boolean> {
   if (provider instanceof YaciProvider) {
-    await provider.addressTopup(address, ada);
-    return true;
+    // The devnet admin API answers 500 for a moment while it settles; a short retry covers it.
+    for (let attempt = 1; ; attempt++) {
+      try {
+        await provider.addressTopup(address, ada);
+        return true;
+      } catch (e) {
+        if (attempt >= 6) throw e;
+        await new Promise((r) => setTimeout(r, 3000 * attempt));
+      }
+    }
   }
   return false;
 }

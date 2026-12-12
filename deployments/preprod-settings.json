@@ -29,9 +29,52 @@
       "what": "Pause on (propose)",
       "tx": "722bdc35462ccff16717b87ba9832bfe9fef46fd7f542d50caac5bb538291014",
       "at": "2026-12-12T21:44:39.808Z"
+    },
+    {
+      "key": "pause-apply",
+      "what": "Pause on (apply)",
+      "tx": "4c5c9cb59543cf992bed787dade884888575e081c15b671073491751bef7014d",
+      "at": "2026-12-12T21:48:21.481Z"
+    },
+    {
+      "key": "cancel-paused",
+      "what": "Seller cancels the listing while paused",
+      "tx": "ec0857897c77ae249dbe58786ec3125ba800b10be27e812c63bd85854bf73b11",
+      "at": "2026-12-12T21:50:34.008Z"
+    },
+    {
+      "key": "unpause-propose",
+      "what": "Pause off (propose)",
+      "tx": "bf78f0c2312bebc169a8bb6407d98afceffe92d89050ecf13901b5efa9e94e93",
+      "at": "2026-12-12T21:51:17.000Z"
+    },
+    {
+      "key": "unpause-apply",
+      "what": "Pause off (apply)",
+      "tx": "e022d2cae37b16c2e6cf3a581751ffa65b1f7dfd60deafd6e2e138eaf362507e",
+      "at": "2026-12-12T21:54:38.551Z"
     }
   ],
-  "refusals": [],
+  "refusals": [
+    {
+      "id": "buy-while-paused",
+      "rule": "M2",
+      "goal": "Buy a listed deed while the protocol is paused",
+      "refusedBy": "scripts",
+      "reason": "Spend[0] failed: Error evaluated script: b9c4d818e5d80e744c0dfa4c055393da292a5a55ff8624839b6713a5 spent budget: { mem: 142807, steps: 49578335 }",
+      "tx": "9d39669b85ce09548a9482cf0ff0322d4431987fb0c28f2f0f7972cc695d61ec",
+      "at": "2026-12-12T21:48:34.552Z"
+    },
+    {
+      "id": "issue-while-paused",
+      "rule": "I8",
+      "goal": "Issue a new deed while the protocol is paused",
+      "refusedBy": "scripts",
+      "reason": "Mint[0] failed: Error evaluated script: 64489fbac4dbdb3346ab507d110f02e4b9184cae5b45fc947d9b5741 spent budget: { mem: 302687, steps: 110807811 }",
+      "tx": "dffe53be850fb571e9956d2656da90d7e2d549d37ce2afcd54e67d8524bc63f8",
+      "at": "2026-12-12T21:50:02.261Z"
+    }
+  ],
   "feeFromBps": 100,
   "feeToBps": 80
 }

@@ -11,8 +11,8 @@
     }
   },
   "attacks": {
-    "total": 13,
-    "refusedOnChain": 13
+    "total": 15,
+    "refusedOnChain": 15
   },
   "honestTransactions": 12,
   "costs": [
