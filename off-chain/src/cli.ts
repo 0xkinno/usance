@@ -17,6 +17,7 @@ import {
 } from "./node.js";
 import { launchSettings, ProtocolSettings } from "./settings.js";
 import { seedPreprod } from "./seed.js";
+import { fund } from "./fund.js";
 import type { Terms } from "./usance.js";
 
 // Runnable entry point for `just dev` / `npm start`. It submits real transactions
@@ -241,6 +242,8 @@ async function main(): Promise<void> {
       return issue(args[0]!, args[1]!);
     case "state":
       return state();
+    case "fund":
+      return fund(args);
     case "seed-preprod":
       return seedPreprod();
     case "list":
