@@ -10,7 +10,7 @@ import { MIN_TAGGED_LOVELACE } from "./deeds.js";
 import { gatherContext, tryAttack } from "./scenario.js";
 import { hasBundledBlueprint } from "./blueprint.js";
 import { Usance } from "./client.js";
-import { explainSubmitErrors, resolveNetwork, waitForTx, waitUntil } from "./node.js";
+import { explainSubmitErrors, resolveNetwork, topupOnDevnet, waitForTx, waitUntil } from "./node.js";
 import { chainTime, launchSettings, ProtocolSettings } from "./settings.js";
 import type { Terms } from "./usance.js";
 
@@ -70,9 +70,9 @@ const ADA = 1_000_000n;
       return { wallet, words, address: await wallet.getChangeAddress() };
     };
     const fund = async (address: string) => {
-      await provider.addressTopup(address, "10"); // collateral
-      await provider.addressTopup(address, "10000");
-      await provider.addressTopup(address, "10000");
+      await topupOnDevnet(provider, address, "10"); // collateral (retries while the devnet settles)
+      await topupOnDevnet(provider, address, "10000");
+      await topupOnDevnet(provider, address, "10000");
       await poll(() => provider.fetchAddressUTxOs(address), (u) => u.length >= 3);
     };
 
