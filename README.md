@@ -117,6 +117,7 @@ Each row is a real transaction on preprod, sent with the failed-script flag. The
 | Devnet scenario | deploy, issue, list, buy, cancel, batch buy, claim, pause, unpause, retire, then every attack |
 | Preprod attacks refused | 13 of 13 recorded on chain |
 | Live browser run | burner wallet, funding, issue, buy, all through the UI (`frontend/e2e/run.cjs`) |
+| Mutation check | 8 of 8 deliberate rule breaks are caught by the tests (`bash scripts/mutate.sh`) |
 | Cross-language vector | the deed name of one fixed seed is asserted in Aiken and in TypeScript |
 
 ### Cost of each action on preprod
