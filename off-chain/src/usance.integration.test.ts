@@ -5,7 +5,7 @@ import { deserializeAddress, MeshWallet, YaciProvider, type BuiltTx } from "@mes
 import { describe, expect, it } from "vitest";
 
 import { ATTACKS } from "./attacks.js";
-import { RefusalEvaluator } from "./attempt.js";
+import { markInvalid, RefusalEvaluator } from "./attempt.js";
 import { MIN_TAGGED_LOVELACE } from "./deeds.js";
 import { gatherContext, tryAttack } from "./scenario.js";
 import { hasBundledBlueprint } from "./blueprint.js";
@@ -250,6 +250,15 @@ const ADA = 1_000_000n;
       await r.built!.sign();
       await expect(r.built!.submit(), `${attack.id} must be rejected by the node`).rejects.toThrow();
     }
+
+    // ---- The ledger records a refused transaction sent with is_valid cleared, and takes only
+    // the collateral. This is how the preprod proof run puts its refusals on chain.
+    const again = await tryAttack(evil, refusal, ATTACKS[0]!, await gatherContext(evil, d4.name));
+    expect(again.refused).toBe(true);
+    const signedTx = (await again.built!.sign()) as unknown;
+    const cbor = typeof signedTx === "string" ? signedTx : (again.built as unknown as { tx: string }).tx;
+    const failedTx = await provider.submitTx(markInvalid(cbor));
+    expect(failedTx).toMatch(/^[0-9a-f]{64}$/);
   }, 1_500_000);
 });
 

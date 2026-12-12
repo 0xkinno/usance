@@ -16,6 +16,7 @@ import {
   type UsanceEnv,
 } from "./node.js";
 import { launchSettings, ProtocolSettings } from "./settings.js";
+import { seedPreprod } from "./seed.js";
 import type { Terms } from "./usance.js";
 
 // Runnable entry point for `just dev` / `npm start`. It submits real transactions
@@ -240,6 +241,8 @@ async function main(): Promise<void> {
       return issue(args[0]!, args[1]!);
     case "state":
       return state();
+    case "seed-preprod":
+      return seedPreprod();
     case "list":
       need(2, "list <deed> <ada>");
       return actOnDeed("list", args[0]!, args[1]);

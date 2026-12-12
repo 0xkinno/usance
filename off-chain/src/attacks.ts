@@ -77,6 +77,10 @@ const claim = (c: AttackContext, lock: DeedLock): PartEntry[] =>
     authorizer: AUTH(c),
   }).flat() as PartEntry[];
 
+/** A claim's spend and continuing output only: the withdrawal and validity are shared. */
+const claimBare = (c: AttackContext, lock: DeedLock): PartEntry[] =>
+  claim(c, lock).filter(Boolean).slice(0, -2);
+
 const tag = (l: ListedDeed) => outRefData(l.utxo.input.txHash, l.utxo.input.outputIndex);
 
 function market(c: AttackContext, l: ListedDeed): PartEntry {
@@ -168,7 +172,7 @@ export const ATTACKS: Attack[] = [
     build: (c) => [
       spend.pubKey({ utxo: c.own.utxo, label: "deed" }),
       ...claim(c, c.own.lock),
-      ...claim(c, c.other.lock),
+      ...claimBare(c, c.other.lock),
     ],
   },
   {
