@@ -244,6 +244,15 @@
       "reason": "Mint[0] failed: Error evaluated script: 64489fbac4dbdb3346ab507d110f02e4b9184cae5b45fc947d9b5741 spent budget: { mem: 154685, steps: 58519790 }",
       "tx": "f800fce0e543c4e8b81d0348a7468b9d3afae39b724fdf55f6bbf72081f2db5f",
       "at": "2026-12-12T17:20:11.859Z"
+    },
+    {
+      "id": "issue-key-beneficiary",
+      "rule": "I4",
+      "goal": "Issue a deed whose lock pays a key, not the deed",
+      "refusedBy": "scripts",
+      "reason": "Mint[0] failed: Error evaluated script: 64489fbac4dbdb3346ab507d110f02e4b9184cae5b45fc947d9b5741 spent budget: { mem: 192469, steps: 72061853 }",
+      "tx": "11fbf92c7d6f05c525f7387f5a0c5583c4f6d6d4cc1c6a048d86b055b032b7c4",
+      "at": "2026-12-12T17:20:31.981Z"
     }
   ]
 }
