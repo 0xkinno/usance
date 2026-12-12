@@ -1,0 +1,17 @@
+{
+  "seedUtxo": {
+    "txHash": "b34c11a32fc07bfabb01ee37b33ce8e12c75e4ffbd7ddb9956bcf9f015e1dd0a",
+    "outputIndex": 2
+  },
+  "authKeyHash": "1796d5db3861e17cc0a6fc23597b2340b600b38ccf4499aba7802028",
+  "applyDelay": 0,
+  "network": "preprod",
+  "deedHash": "64489fbac4dbdb3346ab507d110f02e4b9184cae5b45fc947d9b5741",
+  "marketHash": "b9c4d818e5d80e744c0dfa4c055393da292a5a55ff8624839b6713a5",
+  "marketAddress": "addr_test1wzuufkqcuhvquazvphaycp2nj0dzj2j62hlcvfyrndn38fg54dnqy",
+  "settingsPolicy": "e80730005b013bf1dd4049eef48e2eb310d1a53730850c53a99f3402",
+  "txs": {
+    "settings": "f015fdd8eb3cd025df65f50a7641c46ca2d54a2c9cd8ce9913a407008761c4dd",
+    "register": "8d2b3d381323ba5c4985589e51153c6d21abe323bcd09606c5c78bd60ae41a0e"
+  }
+}
