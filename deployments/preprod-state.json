@@ -208,6 +208,15 @@
       "reason": "Spend[1] failed: Error evaluated script: b9c4d818e5d80e744c0dfa4c055393da292a5a55ff8624839b6713a5 spent budget: { mem: 200791, steps: 79521636 }",
       "tx": "ce1b645ce97d8ef6f888f4486964368a6d9402ae3e77d0477236b90ea40a43ec",
       "at": "2026-12-12T17:17:45.632Z"
+    },
+    {
+      "id": "buy-two-with-one-payment",
+      "rule": "M4 (tagged outputs)",
+      "goal": "Buy two deeds and pay once, tagged for the first",
+      "refusedBy": "scripts",
+      "reason": "Spend[0] failed: Error evaluated script: b9c4d818e5d80e744c0dfa4c055393da292a5a55ff8624839b6713a5 spent budget: { mem: 196897, steps: 77871645 }",
+      "tx": "38406ed4548c935e7a19dc90408a2df69d92b44e9ce0d272fb8da599cd06dae2",
+      "at": "2026-12-12T17:18:01.473Z"
     }
   ]
 }
