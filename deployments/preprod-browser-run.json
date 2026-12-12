@@ -1,0 +1,24 @@
+{
+  "wallet": "addr_test1qqqnqrawhhr7gypd4fdkff8amkv248fsnujufj0j8aa6t3h40w2pe6mkdd9m34g20ac7y90l22a6qe04gm0js6uc9tzs6t52hq",
+  "steps": [
+    {
+      "step": "faucet",
+      "tx": "cde164a9082aa444f60fc5853ae9090140f4a84b0bd5857dbbc3df5ecfe48b92"
+    },
+    {
+      "step": "buy",
+      "tx": "9a914d0d278df5baa01d296a1fd18990ff2af828774f7531e5379da64611af75"
+    },
+    {
+      "step": "claim",
+      "tx": "6f8ee7b0117d7fdb20c5739f461e7b07469e04774d860bd756e6556efb314980"
+    },
+    {
+      "step": "relist",
+      "tx": "e4e4c47bea8184f5156e4c71e9ee8149f99b4f3514c53e89bdcb6907eebc3a78"
+    }
+  ],
+  "claimedTWAGE": "234",
+  "lockAddressLink": "https://preprod.cexplorer.io/address/addr_test1xq3dukum8kmu960hemu584wg5mnxwxf3zsege9nkya4ghv04nun8tyqjrf8xj4dyy48we075k3xhd94f5a5pdnkv7a4srkqsvn",
+  "deed": "f59f267590121a4e6955a4254eecbfd4b44d7696a9a76816ceccf76b"
+}

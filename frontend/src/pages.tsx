@@ -800,11 +800,13 @@ type Refusal = { id: string; rule: string; goal: string; refusedBy: string; tx?:
 
 export function Proof() {
   const { deployment, status } = useApp();
+  const [run, setRun] = useState<{ claimedTWAGE: string; steps: { step: string; tx: string }[] } | null>(null);
   const [history, setHistory] = useState<{ feeFromBps?: number; feeToBps?: number; steps: { key: string; what: string; tx: string; at: string }[] } | null>(null);
   const [refusals, setRefusals] = useState<Refusal[] | null>(null);
   const [costs, setCosts] = useState<{ action: string; mem: number; steps: number; fee: number; size: number }[] | null>(null);
   useEffect(() => {
     fetch("/data/preprod-refusals.json").then((r) => (r.ok ? r.json() : [])).then(setRefusals).catch(() => setRefusals([]));
+    fetch("/data/preprod-browser-run.json").then((r) => (r.ok ? r.json() : null)).then(setRun).catch(() => setRun(null));
     fetch("/data/preprod-settings.json").then((r) => (r.ok ? r.json() : null)).then(setHistory).catch(() => setHistory(null));
     fetch("/data/costs.json").then((r) => (r.ok ? r.json() : [])).then(setCosts).catch(() => setCosts([]));
   }, []);
@@ -862,6 +864,34 @@ export function Proof() {
                 <tr key={x.key}>
                   <td>{x.what.replace(/issued [0-9a-f]{56}/, "issued a 10 ADA deed")}</td>
                   <td className="mono">{when(Date.parse(x.at))}</td>
+                  <td>
+                    <a className="mono" href={txUrl(x.tx)} target="_blank" rel="noreferrer">
+                      {short(x.tx, 8)}
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
+      {run && (
+        <section className="card">
+          <h2>A full run through the browser</h2>
+          <p>
+            A fresh wallet connected through the CIP-30 interface took test ADA from this site's faucet, bought a listed deed, claimed {Number(run.claimedTWAGE).toLocaleString("en-US")} tWAGE that had vested, and listed the deed again. The lock stayed at the same address throughout.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>Transaction</th>
+              </tr>
+            </thead>
+            <tbody>
+              {run.steps.map((x) => (
+                <tr key={x.step}>
+                  <td>{x.step}</td>
                   <td>
                     <a className="mono" href={txUrl(x.tx)} target="_blank" rel="noreferrer">
                       {short(x.tx, 8)}

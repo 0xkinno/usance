@@ -9,7 +9,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "..", "..");
 const out = resolve(here, "..", "public", "data");
 mkdirSync(out, { recursive: true });
-for (const f of ["preprod.json", "preprod-refusals.json", "preprod-flow.json", "preprod-live.json", "preprod-settings.json", "costs.json"]) {
+for (const f of ["preprod.json", "preprod-refusals.json", "preprod-flow.json", "preprod-live.json", "preprod-settings.json", "preprod-browser-run.json", "costs.json"]) {
   const src = resolve(root, "deployments", f);
   if (existsSync(src)) copyFileSync(src, resolve(out, f));
 }

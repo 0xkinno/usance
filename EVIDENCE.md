@@ -9,4 +9,4 @@ The facts behind the example, each with its source:
 - The organisers list secondary markets for vault positions as an open space: [What to build](https://developers.cardano.org/docs/developers/onboarding/what-to-build/overview/).
 - The library's vesting script, its beneficiary credential and its Settings pattern: [contracts-library](https://github.com/input-output-hk/contracts-library).
 
-The demo token tWAGE is minted under an open policy by the project wallet. The reference price shown in the app is a stated demo value.
+The demo token tWAGE is minted by the project wallet. The reference price shown in the app is a stated demo value.

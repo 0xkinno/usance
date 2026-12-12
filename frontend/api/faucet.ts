@@ -3,6 +3,8 @@ import { KoiosProvider, MeshWallet, TxBuilder, output } from "@meshsdk/core";
 // Sends a small amount of preprod test ADA to a burner wallet from a funded demo wallet.
 // The mnemonic is a server side environment variable and never leaves this function.
 const AMOUNT = 100_000_000n;
+// The demo token grant: the policy is the project key's native script, tWAGE in hex.
+const WAGE = { unit: "3aaeae504980ca1309b4038d76eb9fe7f8b1b224be4641024ec2c5aa7457414745", amount: 5000n };
 const seen = new Map<string, number>();
 const WINDOW_MS = 6 * 60 * 60 * 1000;
 
@@ -31,7 +33,7 @@ export default async function handler(req: Req, res: Res) {
     });
     await wallet.init();
     const builder = new TxBuilder({ network: "preprod", provider });
-    const built = await builder.build([output({ address, value: { lovelace: AMOUNT } })], { payer: wallet });
+    const built = await builder.build([output({ address, value: { lovelace: AMOUNT, [WAGE.unit]: WAGE.amount } })], { payer: wallet });
     await built.sign();
     await built.submit();
     seen.set(address, Date.now());

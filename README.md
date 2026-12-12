@@ -52,7 +52,7 @@ In the Contracts Library a lock belongs to a credential, and a credential can be
 ## Try it in two minutes
 
 1. Open the app and choose **Connect wallet**, then **Test wallet in this browser**. A throwaway key is made in your browser. A CIP-30 wallet on Preprod works too, and a mainnet wallet is refused.
-2. Open **Get started** and ask for test ADA. The faucet sends 100 ADA.
+2. Open **Get started** and ask for test ADA. The faucet sends 100 ADA and 5,000 tWAGE.
 3. Open a deed on the **Board**. Read the vesting curve, then **Buy this deed**. Before anything is signed you see what leaves your wallet, what arrives, the network fee and the rule that will judge it.
 4. Open **Issue** and press **Quick deed (10 minutes)**, or open a deed you hold and **Claim** what has vested.
 5. Open **Proof** and click any refused attack. The ledger ran the scripts, recorded the failure and took only the collateral.
@@ -146,7 +146,7 @@ Terms live in one Settings UTxO that only the protocol key can change, in two st
 | Devnet scenario | deploy, issue, list, buy, cancel, batch buy, claim, pause, unpause, retire, then every attack (`off-chain/src/usance.integration.test.ts`) |
 | Preprod attacks refused | 15 of 15 recorded on chain |
 | Mutation check | 8 of 8 deliberate rule breaks caught (`bash scripts/mutate.sh`) |
-| Browser runs | burner wallet and a mock CIP-30 wallet, funding, issue, buy, all through the UI (`frontend/e2e/`) |
+| Browser runs | a mock CIP-30 wallet on preprod: faucet, buy, claim 234 tWAGE, relist, with every transaction hash in [deployments/preprod-browser-run.json](deployments/preprod-browser-run.json) (`frontend/e2e/preprod-run.cjs`) |
 | Cross-language vector | the deed name of one fixed seed is asserted in Aiken and in TypeScript |
 
 ### Cost of each action on preprod
@@ -224,7 +224,7 @@ Fees in ADA, execution units against the per transaction limit, size in bytes. T
 | Settings changes | fee [54dfbb927f](https://preprod.cexplorer.io/tx/54dfbb927fa77f144436615ced13b1f6cf56e1acb27a3322f29da6dffc4eb6e2), pause [4c5c9cb595](https://preprod.cexplorer.io/tx/4c5c9cb59543cf992bed787dade884888575e081c15b671073491751bef7014d), unpause [e022d2cae3](https://preprod.cexplorer.io/tx/e022d2cae37b16c2e6cf3a581751ffa65b1f7dfd60deafd6e2e138eaf362507e) |
 | Live app | https://usance-green.vercel.app |
 
-The live board holds deeds on tWAGE and ADA schedules that run past the judging window, in [deployments/preprod-live.json](deployments/preprod-live.json). tWAGE is a test token that anyone could mint under an open policy; its reference price in the app is a stated demo value, not a market quote.
+The live board holds deeds on tWAGE and ADA schedules that run past the judging window, in [deployments/preprod-live.json](deployments/preprod-live.json). tWAGE is a test token minted by the project key; its reference price in the app is a stated demo value, not a market quote.
 
 ## Run it
 

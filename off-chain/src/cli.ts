@@ -17,7 +17,7 @@ import {
 } from "./node.js";
 import { launchSettings, ProtocolSettings } from "./settings.js";
 import { seedPreprod } from "./seed.js";
-import { fund } from "./fund.js";
+import { fund, fundToken } from "./fund.js";
 import { seedSettings } from "./seed-settings.js";
 import { seedLive } from "./seed-live.js";
 import type { Terms } from "./usance.js";
@@ -250,6 +250,8 @@ async function main(): Promise<void> {
       return seedSettings();
     case "fund":
       return fund(args);
+    case "fund-token":
+      return fundToken(args);
     case "seed-preprod":
       return seedPreprod();
     case "list":
