@@ -1,0 +1,34 @@
+{
+  "tokenName": "tWAGE",
+  "referencePriceAda": 0.0011,
+  "cancelled": [
+    "fa81e95896533985f47539eb284c9de11a989509c37c6d6232c0e1e2"
+  ],
+  "deeds": [
+    {
+      "name": "3c968c14cb232d8288ff3209d54a476add00e0058f15b884c62e4985",
+      "label": "86400 tWAGE to 20 Dec",
+      "asset": "3aaeae504980ca1309b4038d76eb9fe7f8b1b224be4641024ec2c5aa.7457414745",
+      "total": "86400",
+      "startTime": 1797110191000,
+      "endTime": 1797789600000,
+      "recoveryTime": 1798394400000,
+      "price": "60000000",
+      "issueTx": "1afdf03f8ce9a2c1069304b681052893668012eb586407897641c5139f08da79",
+      "listTx": "9eb9770904838d2ecf279d466f9a5f3fb901722cb0cd7f9bf59a7d3563a373d3"
+    },
+    {
+      "name": "f59f267590121a4e6955a4254eecbfd4b44d7696a9a76816ceccf76b",
+      "label": "43200 tWAGE to 20 Dec",
+      "asset": "3aaeae504980ca1309b4038d76eb9fe7f8b1b224be4641024ec2c5aa.7457414745",
+      "total": "43200",
+      "startTime": 1797110191000,
+      "endTime": 1797789600000,
+      "recoveryTime": 1798394400000,
+      "price": "30000000",
+      "issueTx": "175c2bfdc0d3d2f7c93f71a98a2e54ad35b5014e3ca631c26c4ec0f23d0351dd"
+    }
+  ],
+  "tokenPolicy": "3aaeae504980ca1309b4038d76eb9fe7f8b1b224be4641024ec2c5aa",
+  "mintTx": "d35fd070c63cb5ba8615585cdfa040de8168b9ceeb5795a9f626ef55d0e40d63"
+}
