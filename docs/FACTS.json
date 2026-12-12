@@ -1,0 +1,135 @@
+{
+  "network": "preprod",
+  "deployment": {
+    "deedHash": "64489fbac4dbdb3346ab507d110f02e4b9184cae5b45fc947d9b5741",
+    "marketHash": "b9c4d818e5d80e744c0dfa4c055393da292a5a55ff8624839b6713a5",
+    "marketAddress": "addr_test1wzuufkqcuhvquazvphaycp2nj0dzj2j62hlcvfyrndn38fg54dnqy",
+    "settingsPolicy": "e80730005b013bf1dd4049eef48e2eb310d1a53730850c53a99f3402",
+    "txs": {
+      "settings": "f015fdd8eb3cd025df65f50a7641c46ca2d54a2c9cd8ce9913a407008761c4dd",
+      "register": "8d2b3d381323ba5c4985589e51153c6d21abe323bcd09606c5c78bd60ae41a0e"
+    }
+  },
+  "attacks": {
+    "total": 13,
+    "refusedOnChain": 13
+  },
+  "honestTransactions": 12,
+  "costs": [
+    {
+      "action": "launch settings",
+      "mem": 122737,
+      "steps": 44845068,
+      "fee": 314505,
+      "size": 3382,
+      "feeAda": 0.314505,
+      "memPct": 0.7,
+      "stepsPct": 0.45
+    },
+    {
+      "action": "register deed script",
+      "mem": 19849,
+      "steps": 5053712,
+      "fee": 359687,
+      "size": 4609,
+      "feeAda": 0.359687,
+      "memPct": 0.11,
+      "stepsPct": 0.05
+    },
+    {
+      "action": "issue",
+      "mem": 313811,
+      "steps": 117889951,
+      "fee": 400624,
+      "size": 4969,
+      "feeAda": 0.400624,
+      "memPct": 1.79,
+      "stepsPct": 1.18
+    },
+    {
+      "action": "issue",
+      "mem": 313811,
+      "steps": 117889951,
+      "fee": 404804,
+      "size": 5064,
+      "feeAda": 0.404804,
+      "memPct": 1.79,
+      "stepsPct": 1.18
+    },
+    {
+      "action": "issue",
+      "mem": 313811,
+      "steps": 117889951,
+      "fee": 407532,
+      "size": 5126,
+      "feeAda": 0.407532,
+      "memPct": 1.79,
+      "stepsPct": 1.18
+    },
+    {
+      "action": "issue",
+      "mem": 313811,
+      "steps": 117889951,
+      "fee": 410260,
+      "size": 5188,
+      "feeAda": 0.41026,
+      "memPct": 1.79,
+      "stepsPct": 1.18
+    },
+    {
+      "action": "list",
+      "mem": 0,
+      "steps": 0,
+      "fee": 182573,
+      "size": 618,
+      "feeAda": 0.182573,
+      "memPct": 0,
+      "stepsPct": 0
+    },
+    {
+      "action": "list",
+      "mem": 0,
+      "steps": 0,
+      "fee": 181209,
+      "size": 587,
+      "feeAda": 0.181209,
+      "memPct": 0,
+      "stepsPct": 0
+    },
+    {
+      "action": "list",
+      "mem": 0,
+      "steps": 0,
+      "fee": 179845,
+      "size": 556,
+      "feeAda": 0.179845,
+      "memPct": 0,
+      "stepsPct": 0
+    },
+    {
+      "action": "buy",
+      "mem": 208025,
+      "steps": 78989658,
+      "fee": 300284,
+      "size": 2891,
+      "feeAda": 0.300284,
+      "memPct": 1.19,
+      "stepsPct": 0.79
+    },
+    {
+      "action": "claim",
+      "mem": 336575,
+      "steps": 129430013,
+      "fee": 485798,
+      "size": 6856,
+      "feeAda": 0.485798,
+      "memPct": 1.92,
+      "stepsPct": 1.29
+    }
+  ],
+  "totals": {
+    "feeAda": 3.627,
+    "worstMemPct": 1.92,
+    "worstStepsPct": 1.29
+  }
+}
