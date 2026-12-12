@@ -100,8 +100,7 @@ export function WalletMenu() {
                   key={w.id}
                   className="wallet-opt"
                   onClick={async () => {
-                    await connectWallet(w.id);
-                    setOpen(false);
+                    if (await connectWallet(w.id)) setOpen(false);
                   }}
                 >
                   <img src={w.icon} alt="" width="22" height="22" />

@@ -31,7 +31,7 @@ type AppState = {
   dropBurner: () => void;
   /** CIP-30 wallets found in this browser. */
   wallets: InstalledWallet[];
-  connectWallet: (id: string) => Promise<void>;
+  connectWallet: (id: string) => Promise<boolean>;
   /** Forget the connected wallet (a burner stays in storage until it is dropped). */
   disconnect: () => void;
   walletError: string | null;
@@ -101,14 +101,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const connectWallet = useCallback(
     async (id: string) => {
-      if (!deployment) return;
+      if (!deployment) return false;
       setWalletError(null);
       try {
         const w = installedWallets().find((x) => x.id === id);
         setSession(await openBrowserSession(deployment, id, w?.name ?? id));
         localStorage.setItem("usance.wallet", id);
+        return true;
       } catch (e) {
         setWalletError(e instanceof Error ? e.message : "The wallet did not connect.");
+        return false;
       }
     },
     [deployment],
