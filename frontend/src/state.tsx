@@ -4,8 +4,11 @@ import type { Usance } from "usance-lib";
 import {
   burnerWords,
   forgetBurner,
+  initProvider,
   loadDeployment,
   openSession,
+  readStatus,
+  type Status,
   readOnly,
   type Deployment,
   type Session,
@@ -19,6 +22,8 @@ type AppState = {
   /** The burner wallet session, if the visitor has made one. */
   session: Session | null;
   error: string | null;
+  /** What /api/status measured about the chain reads, refreshed every 30 seconds. */
+  status: Status | null;
   createBurner: () => Promise<void>;
   dropBurner: () => void;
   /** Bumped after every confirmed transaction so pages refetch. */
@@ -41,10 +46,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [tick, setTick] = useState(0);
+  const [status, setStatus] = useState<Status | null>(null);
 
   useEffect(() => {
     (async () => {
       try {
+        setStatus(await initProvider());
         const d = await loadDeployment();
         setDeployment(d);
         if (d) {
@@ -58,6 +65,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setLoading(false);
       }
     })();
+  }, []);
+
+  useEffect(() => {
+    const t = setInterval(() => void readStatus().then((x) => x && setStatus(x)), 30_000);
+    return () => clearInterval(t);
   }, []);
 
   const createBurner = useCallback(async () => {
@@ -78,12 +90,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
       reader,
       session,
       error,
+      status,
       createBurner,
       dropBurner,
       tick,
       bump: () => setTick((t) => t + 1),
     }),
-    [loading, deployment, reader, session, error, createBurner, dropBurner, tick],
+    [loading, deployment, reader, session, error, status, createBurner, dropBurner, tick],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

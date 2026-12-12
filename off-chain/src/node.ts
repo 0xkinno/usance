@@ -88,7 +88,11 @@ export function loadEnv(
     provider = { kind: "yaci", url: indexerUrl, adminUrl: adminUrl || undefined };
   } else {
     const apiKey = (process.env.DEMETER_API_KEY ?? "").trim();
-    provider = apiKey
+    // A full Blockfrost-compatible URL (Demeter's includes the key) wins over a bare key.
+    const fullUrl = (process.env.DEMETER_BLOCKFROST_URL ?? "").trim().replace(/\/$/, "");
+    provider = fullUrl
+      ? { kind: "blockfrost", url: /\/api\/v0$/.test(fullUrl) ? fullUrl : `${fullUrl}/api/v0` }
+      : apiKey
       ? { kind: "blockfrost", url: demeterUrl(network in NETWORK_IDS ? network : "preview", apiKey) }
       : { kind: "koios", network: network in NETWORK_IDS ? network : "preprod" };
   }

@@ -33,6 +33,20 @@ test-integration:
     @echo '{{BOLD + CYAN}}▶ devnet · integration test · Yaci DevKit{{NORMAL}}'
     @just -f devnet/Justfile test
 
+# --- Frontend (Vite, runs against preprod) ---
+# One command: installs if needed, copies the public deployment record, starts the app.
+# Put DEMETER_BLOCKFROST_URL (or BLOCKFROST_PROJECT_ID) in frontend/.env.local to read through
+# your own provider key; with none, the app reads public Koios. See frontend/.env.example.
+frontend:
+    @echo '{{BOLD + CYAN}}▶ frontend · preprod · Vite{{NORMAL}}'
+    cd off-chain && npm ci --silent && npm run bundle-blueprint
+    cd frontend && [ -d node_modules ] || npm ci --silent
+    cd frontend && node scripts/prepare.mjs && npx vite --open
+
+frontend-build:
+    cd off-chain && npm ci --silent && npm run bundle-blueprint
+    cd frontend && npm ci --silent && npm run build
+
 # --- Aggregate tasks ---
 build: build-on-chain build-off-chain
     @echo '{{BOLD + GREEN}}✓ Build complete{{NORMAL}}'

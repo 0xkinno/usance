@@ -46,7 +46,7 @@ function Nav({ here }: { here: string }) {
 function Shell() {
   const parts = useRoute();
   const [head, arg] = parts;
-  const { loading, deployment, error } = useApp();
+  const { loading, deployment, error, status } = useApp();
   let page;
   switch (head) {
     case "board":
@@ -87,6 +87,12 @@ function Shell() {
       </main>
       <footer className="foot">
         <span>Usance on Cardano preprod. Unaudited, built for the Cardano DevX Hackathon.</span>
+        {status?.ok && (
+          <span className="mono" data-testid="chain-status">
+            Chain reads: {status.backend === "demeter" ? "Demeter" : status.backend === "blockfrost" ? "Blockfrost" : "Koios"} (preprod)
+            {status.ageSeconds !== null && ` · block ${status.ageSeconds}s old`}
+          </span>
+        )}
         <a href="https://github.com/0xkinno/usance">Source</a>
       </footer>
     </>

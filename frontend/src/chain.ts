@@ -1,6 +1,7 @@
 import {
   chainTime,
   deserializeAddress,
+  BlockfrostProvider,
   KoiosProvider,
   MeshWallet,
   Usance,
@@ -24,9 +25,42 @@ export const EXPLORER = "https://preprod.cexplorer.io";
 export const txUrl = (hash: string) => `${EXPLORER}/tx/${hash}`;
 export const addrUrl = (a: string) => `${EXPLORER}/address/${a}`;
 
-let provider: KoiosProvider | null = null;
+type Provider = KoiosProvider | BlockfrostProvider;
+let provider: Provider | null = null;
 
-export function getProvider(): KoiosProvider {
+export type Status = {
+  backend: "demeter" | "blockfrost" | "koios";
+  configured: string;
+  ok: boolean;
+  latestSlot: number | null;
+  latestBlockTime: number | null;
+  ageSeconds: number | null;
+  settingsFound: boolean | null;
+  marketReadable: boolean | null;
+  checkedAt: string;
+  note?: string;
+};
+
+/** What this site measured about its own chain reads just now. */
+export async function readStatus(): Promise<Status | null> {
+  try {
+    const res = await fetch("/api/status", { cache: "no-store" });
+    return res.ok ? ((await res.json()) as Status) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Choose the provider once: the relay when it reports a working Blockfrost compatible backend, else Koios. */
+export async function initProvider(): Promise<Status | null> {
+  const status = await readStatus();
+  if (status && status.backend !== "koios" && status.ok) {
+    provider = new BlockfrostProvider(`${location.origin}/api/chain`);
+  }
+  return status;
+}
+
+export function getProvider(): Provider {
   if (provider) return provider;
   const p = new (KoiosProvider as unknown as new (u: string, k: string) => KoiosProvider)(`${location.origin}/koios`, "") as unknown as {
     _axiosInstance: { defaults: { headers: Record<string, unknown> } };
