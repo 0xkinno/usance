@@ -23,6 +23,7 @@ import {
   registerDeedParts,
   retireParts,
   LOCK_MIN_LOVELACE,
+  TOKEN_LOCK_MIN_LOVELACE,
 } from "./deeds.js";
 import {
   chainTime,
@@ -197,7 +198,12 @@ export class Usance {
       endTime: p.endTime,
       recoveryTime,
       validUntil,
-      minLovelace: adaTotal > LOCK_MIN_LOVELACE ? adaTotal : LOCK_MIN_LOVELACE,
+      // A lock that holds tokens needs more ADA than the bare minimum for its continuation (F3).
+      minLovelace: p.vesting.some((a) => a.policyId !== "")
+        ? (adaTotal > TOKEN_LOCK_MIN_LOVELACE ? adaTotal : TOKEN_LOCK_MIN_LOVELACE)
+        : adaTotal > LOCK_MIN_LOVELACE
+          ? adaTotal
+          : LOCK_MIN_LOVELACE,
     });
     const built = await this.builder.build(plan.parts, { payer: this.wallet });
     return { built, deed: { name: plan.name, unit: plan.unit, lock: plan.lock } };

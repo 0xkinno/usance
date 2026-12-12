@@ -42,6 +42,8 @@ import {
 
 /** Floor for the ADA in a lock, enough for the datum and a few assets. */
 export const LOCK_MIN_LOVELACE = 2_000_000n;
+/** The ADA floor of a lock that holds tokens. */
+export const TOKEN_LOCK_MIN_LOVELACE = 3_000_000n;
 
 const ADA_ENTRY = (total: bigint): VestedAsset => ({ policyId: "", assetName: "", total });
 
