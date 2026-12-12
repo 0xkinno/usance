@@ -226,6 +226,15 @@
       "reason": "Spend[1] failed: Error evaluated script: b9c4d818e5d80e744c0dfa4c055393da292a5a55ff8624839b6713a5 spent budget: { mem: 167058, steps: 60304274 }",
       "tx": "279ba05311c3605e163da5c78b2e71bdcfe0ad4b85c4083031791bc3c2ae25cd",
       "at": "2026-12-12T17:19:11.010Z"
+    },
+    {
+      "id": "issue-short-lock",
+      "rule": "I7",
+      "goal": "Issue a deed whose lock holds less than its schedule promises",
+      "refusedBy": "scripts",
+      "reason": "Mint[0] failed: Error evaluated script: 64489fbac4dbdb3346ab507d110f02e4b9184cae5b45fc947d9b5741 spent budget: { mem: 276873, steps: 102814635 }",
+      "tx": "78fe5190c4bce7c39a5a2dba5fe14a9b333f91095af5d24b056095d29c546b87",
+      "at": "2026-12-12T17:19:26.688Z"
     }
   ]
 }
