@@ -481,7 +481,7 @@ export function DeedPage({ name }: { name: string }) {
                 onClick={() =>
                   run(() => session.usance.buy(listed), {
                     title: `Buy ${titleOf(lock!)}`,
-                    leaves: [`${ada(listed.listing.price - fee + (feePaid > fee ? feePaid - fee : 0n))} ADA to the seller`, `${ada(feePaid)} ADA Usance fee (${feeBps / 100} percent, rounded up to the ledger minimum)`],
+                    leaves: [`${ada(sellerGets)} ADA to the seller`, `${ada(feePaid)} ADA Usance fee (${feeBps / 100} percent, rounded up to the ledger minimum)`],
                     arrives: [`The deed, which releases ${qty(s.total, s.asset)} on its schedule`, `${qty(s.vested, s.asset)} is already claimable`],
                     rule: "the market (M4 seller paid, M5 fee paid, tagged outputs) and the deed (no claim in the same transaction)",
                   })

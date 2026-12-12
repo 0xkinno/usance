@@ -58,6 +58,8 @@ function wordsB() {
   // proof
   await p.goto(BASE + "/#/proof", { waitUntil: "networkidle" });
   await p.waitForTimeout(2500);
+  await p.evaluate(() => window.scrollTo(0, 0));
+  await p.waitForTimeout(500);
   await shot("proof");
   await b.close();
 })();
