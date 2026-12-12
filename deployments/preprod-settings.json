@@ -1,0 +1,37 @@
+{
+  "steps": [
+    {
+      "key": "fee-propose",
+      "what": "Fee 100 to 80 bps (propose)",
+      "tx": "8b63cce324195892c1ed5715ef3e674ef3f69f890b7f3d159389de2da87a4e64",
+      "at": "2026-12-12T21:40:23.996Z"
+    },
+    {
+      "key": "fee-apply",
+      "what": "Fee 100 to 80 bps (apply)",
+      "tx": "54dfbb927fa77f144436615ced13b1f6cf56e1acb27a3322f29da6dffc4eb6e2",
+      "at": "2026-12-12T21:43:24.582Z"
+    },
+    {
+      "key": "issue",
+      "what": "issued 8af7b5c1fceb76142b3532062ff063ae4ee6fc3e2d9fbcb2cc8a2198 (10 ADA, 20 min)",
+      "tx": "4a8fceeba88d280a85647f088359f22b9b364c86aeaf831a2cb7563e56f1cf9d",
+      "at": "2026-12-12T21:44:00.310Z"
+    },
+    {
+      "key": "list",
+      "what": "listed for 12 ADA",
+      "tx": "542a27d3e1eaf452f5713a9f0ffef7c897ff9d114f9c7e2bd223e1fb41738636",
+      "at": "2026-12-12T21:44:13.625Z"
+    },
+    {
+      "key": "pause-propose",
+      "what": "Pause on (propose)",
+      "tx": "722bdc35462ccff16717b87ba9832bfe9fef46fd7f542d50caac5bb538291014",
+      "at": "2026-12-12T21:44:39.808Z"
+    }
+  ],
+  "refusals": [],
+  "feeFromBps": 100,
+  "feeToBps": 80
+}

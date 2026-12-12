@@ -799,11 +799,13 @@ export function Start() {
 type Refusal = { id: string; rule: string; goal: string; refusedBy: string; tx?: string; at?: string };
 
 export function Proof() {
-  const { deployment } = useApp();
+  const { deployment, status } = useApp();
+  const [history, setHistory] = useState<{ feeFromBps?: number; feeToBps?: number; steps: { key: string; what: string; tx: string; at: string }[] } | null>(null);
   const [refusals, setRefusals] = useState<Refusal[] | null>(null);
   const [costs, setCosts] = useState<{ action: string; mem: number; steps: number; fee: number; size: number }[] | null>(null);
   useEffect(() => {
     fetch("/data/preprod-refusals.json").then((r) => (r.ok ? r.json() : [])).then(setRefusals).catch(() => setRefusals([]));
+    fetch("/data/preprod-settings.json").then((r) => (r.ok ? r.json() : null)).then(setHistory).catch(() => setHistory(null));
     fetch("/data/costs.json").then((r) => (r.ok ? r.json() : [])).then(setCosts).catch(() => setCosts([]));
   }, []);
   return (
@@ -841,6 +843,41 @@ export function Proof() {
           <p className="quiet">Not deployed yet.</p>
         )}
       </section>
+      {history && history.steps.length > 0 && (
+        <section className="card">
+          <h2>Settings history</h2>
+          <p>
+            The terms live in one Settings UTxO that only the protocol key can change, in two steps: propose, then apply. The fee went from {history.feeFromBps} to {history.feeToBps} basis points, and the protocol was paused and unpaused. While paused, a buy and a new issue were refused and a seller could still cancel.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>When</th>
+                <th>Transaction</th>
+              </tr>
+            </thead>
+            <tbody>
+              {history.steps.map((x) => (
+                <tr key={x.key}>
+                  <td>{x.what.replace(/issued [0-9a-f]{56}/, "issued a 10 ADA deed")}</td>
+                  <td className="mono">{when(Date.parse(x.at))}</td>
+                  <td>
+                    <a className="mono" href={txUrl(x.tx)} target="_blank" rel="noreferrer">
+                      {short(x.tx, 8)}
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
+      {status && (
+        <p className="quiet">
+          Chain reads for this page come from {status.backend === "koios" ? "Koios" : status.backend === "demeter" ? "Demeter" : status.backend} (preprod), tip {status.ageSeconds ?? "?"} s old.
+        </p>
+      )}
       <section className="card">
         <h2>Refused transactions</h2>
         <p>Each row is a real attack sent to preprod. The scripts refused it, so the ledger recorded a failed script and took only the collateral.</p>

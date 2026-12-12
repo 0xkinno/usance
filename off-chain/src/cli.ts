@@ -18,6 +18,7 @@ import {
 import { launchSettings, ProtocolSettings } from "./settings.js";
 import { seedPreprod } from "./seed.js";
 import { fund } from "./fund.js";
+import { seedSettings } from "./seed-settings.js";
 import { seedLive } from "./seed-live.js";
 import type { Terms } from "./usance.js";
 
@@ -245,6 +246,8 @@ async function main(): Promise<void> {
       return state();
     case "seed-live":
       return seedLive();
+    case "seed-settings":
+      return seedSettings();
     case "fund":
       return fund(args);
     case "seed-preprod":

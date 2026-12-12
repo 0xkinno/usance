@@ -203,3 +203,4 @@ select{background:rgba(3,13,58,.6);color:var(--ink);border:1px solid var(--line)
 .wallet-opt:hover{border-color:var(--cyan)}
 .btn.power{padding:8px 10px}
 @media(max-width:640px){.wallet-cap .mono{display:none}.wallet-cap{padding:8px 10px}}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:16px}
