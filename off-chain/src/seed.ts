@@ -152,7 +152,7 @@ export async function seedPreprod(): Promise<void> {
       continue;
     }
     row.reason = r.reason.split("\n").slice(-3).join(" ").slice(0, 300);
-    const cbor = (await r.built.sign()).tx;
+    const cbor = (await r.built.sign()).signedTx!;
     try {
       const hash = await B.provider.submitTx(markInvalid(cbor));
       row.tx = hash;

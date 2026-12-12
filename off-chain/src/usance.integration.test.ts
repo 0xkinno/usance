@@ -256,7 +256,7 @@ const ADA = 1_000_000n;
     const retry = await tryAttack(evil, refusal, ATTACKS[0]!, await gatherContext(evil, d4.name));
     expect(retry.refused).toBe(true);
     const signedTx = await retry.built!.sign();
-    const cbor = signedTx.tx;
+    const cbor = signedTx.signedTx!;
     const failedTx = await provider.submitTx(markInvalid(cbor));
     expect(failedTx).toMatch(/^[0-9a-f]{64}$/);
   }, 1_500_000);
