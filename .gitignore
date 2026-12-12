@@ -23,3 +23,22 @@ off-chain/.env
 # OS
 .DS_Store
 Thumbs.db
+
+# --- Usance additions ---
+# Study material and private working files never leave this machine.
+reference/
+# Secrets and local environment (the root .env is the shared, secret-free seam)
+.env.local
+**/.env.local
+frontend/.env
+*.skey
+wallets/
+# Tx3 build state
+.tx3/
+# Devnet and tool state
+.yaci-devnet.log
+devnet/logs/
+devnet/yaci-cli.history
+.vercel/
+test-results/
+playwright-report/
