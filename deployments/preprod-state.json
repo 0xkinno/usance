@@ -235,6 +235,15 @@
       "reason": "Mint[0] failed: Error evaluated script: 64489fbac4dbdb3346ab507d110f02e4b9184cae5b45fc947d9b5741 spent budget: { mem: 276873, steps: 102814635 }",
       "tx": "78fe5190c4bce7c39a5a2dba5fe14a9b333f91095af5d24b056095d29c546b87",
       "at": "2026-12-12T17:19:26.688Z"
+    },
+    {
+      "id": "issue-unbound-lock",
+      "rule": "I3",
+      "goal": "Issue a deed but put the lock at an address with no deed name",
+      "refusedBy": "scripts",
+      "reason": "Mint[0] failed: Error evaluated script: 64489fbac4dbdb3346ab507d110f02e4b9184cae5b45fc947d9b5741 spent budget: { mem: 154685, steps: 58519790 }",
+      "tx": "f800fce0e543c4e8b81d0348a7468b9d3afae39b724fdf55f6bbf72081f2db5f",
+      "at": "2026-12-12T17:20:11.859Z"
     }
   ]
 }
