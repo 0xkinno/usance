@@ -186,12 +186,6 @@
       "at": "2026-12-12T17:16:57.252Z"
     },
     {
-      "id": "buy-underpay-seller",
-      "rule": "M4",
-      "goal": "Buy a deed and pay the seller one lovelace short",
-      "refusedBy": "NOT REFUSED"
-    },
-    {
       "id": "buy-fee-to-attacker",
       "rule": "M5",
       "goal": "Buy a deed and send the fee to yourself",
@@ -262,6 +256,24 @@
       "reason": "Mint[0] failed: Error evaluated script: 64489fbac4dbdb3346ab507d110f02e4b9184cae5b45fc947d9b5741 spent budget: { mem: 220247, steps: 82746816 }",
       "tx": "980c307b338601b2301e121726243968ba936b0fb4be11138f9e50f105660ca9",
       "at": "2026-12-12T17:20:53.582Z"
+    },
+    {
+      "id": "deregister-shared-credential",
+      "rule": "publish handler",
+      "goal": "Deregister the deed script so no lock can ever be claimed",
+      "refusedBy": "scripts",
+      "reason": "Cert[0] failed: Error evaluated script: 64489fbac4dbdb3346ab507d110f02e4b9184cae5b45fc947d9b5741 spent budget: { mem: 19849, steps: 5053712 }",
+      "tx": "36faa30dad1b635c08abe5bb8bac7959490ac1e3f158814f58ad02ee1292d4de",
+      "at": "2026-12-12T17:21:40.462Z"
+    },
+    {
+      "id": "buy-underpay-seller",
+      "rule": "M4",
+      "goal": "Buy a deed and pay the seller one lovelace short",
+      "refusedBy": "scripts",
+      "reason": "Spend[1] failed: Error evaluated script: b9c4d818e5d80e744c0dfa4c055393da292a5a55ff8624839b6713a5 spent budget: { mem: 230299, steps: 88919000 }",
+      "tx": "73b92282848edda55f96dc9922419a44243b81dcf1a584aab65cb041b9c8f2e2",
+      "at": "2026-12-12T17:23:23.148Z"
     }
   ]
 }
