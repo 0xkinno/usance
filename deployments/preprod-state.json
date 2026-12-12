@@ -253,6 +253,15 @@
       "reason": "Mint[0] failed: Error evaluated script: 64489fbac4dbdb3346ab507d110f02e4b9184cae5b45fc947d9b5741 spent budget: { mem: 192469, steps: 72061853 }",
       "tx": "11fbf92c7d6f05c525f7387f5a0c5583c4f6d6d4cc1c6a048d86b055b032b7c4",
       "at": "2026-12-12T17:20:31.981Z"
+    },
+    {
+      "id": "issue-recovery-inside-grace",
+      "rule": "I5",
+      "goal": "Issue a deed the locker can recover from before the grace has passed",
+      "refusedBy": "scripts",
+      "reason": "Mint[0] failed: Error evaluated script: 64489fbac4dbdb3346ab507d110f02e4b9184cae5b45fc947d9b5741 spent budget: { mem: 220247, steps: 82746816 }",
+      "tx": "980c307b338601b2301e121726243968ba936b0fb4be11138f9e50f105660ca9",
+      "at": "2026-12-12T17:20:53.582Z"
     }
   ]
 }
