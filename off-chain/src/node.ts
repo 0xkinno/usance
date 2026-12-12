@@ -1,4 +1,5 @@
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
 
 import { config as loadDotenv } from "dotenv";
 import {
@@ -9,8 +10,7 @@ import {
   YaciProvider,
 } from "@meshsdk/core";
 
-import { GiftCardContract } from "./contract.js";
-import { chainTime, ProtocolSettings, type SettingsDeployment } from "./settings.js";
+import { chainTime, type SettingsDeployment } from "./settings.js";
 
 // Node-only helpers: reading configuration from the environment, persisting the
 // Settings deployment, and wiring up a provider + wallet. Importing this in a
@@ -40,7 +40,7 @@ export type ProviderConfig =
   | { kind: "yaci"; url: string; adminUrl?: string }
   | { kind: "blockfrost"; url: string };
 
-export type GiftCardEnv = {
+export type UsanceEnv = {
   network: Network;
   networkId: 0 | 1;
   provider: ProviderConfig;
@@ -48,7 +48,7 @@ export type GiftCardEnv = {
 };
 
 export type EnvResult =
-  | { ok: true; env: GiftCardEnv }
+  | { ok: true; env: UsanceEnv }
   | { ok: false; missing: string[] };
 
 /**
@@ -64,13 +64,14 @@ export type EnvResult =
  */
 export function loadEnv(
   envFiles = ["../.env", ".env.local", ".env"],
+  role: "A" | "B" = "A",
 ): EnvResult {
   for (const path of envFiles) {
     if (existsSync(path)) loadDotenv({ path, override: false });
   }
 
   const network = (process.env.CARDANO_NETWORK ?? "preview") as Network;
-  const mnemonicRaw = process.env.MNEMONIC ?? "";
+  const mnemonicRaw = (role === "B" ? process.env.MNEMONIC_B : process.env.MNEMONIC) ?? "";
   const indexerUrl = (process.env.INDEXER_URL ?? "").trim();
 
   const missing: string[] = [];
@@ -92,7 +93,7 @@ export function loadEnv(
   }
 
   // A signing wallet is needed in both modes.
-  if (!mnemonicRaw.trim()) missing.push("MNEMONIC");
+  if (!mnemonicRaw.trim()) missing.push(role === "B" ? "MNEMONIC_B" : "MNEMONIC");
   if (missing.length > 0) return { ok: false, missing };
 
   return {
@@ -126,7 +127,7 @@ export function createProvider(config: ProviderConfig): ChainProvider {
  * the latest block's time and slot.
  */
 export async function resolveNetwork(
-  env: GiftCardEnv,
+  env: UsanceEnv,
   provider: ChainProvider,
 ): Promise<NetworkInput> {
   if (env.provider.kind !== "yaci") return env.network;
@@ -158,21 +159,29 @@ export async function resolveNetwork(
 }
 
 /**
- * Where the Settings deployment is persisted. It names public chain data (a
- * seed UTxO and a key hash), so committing it is safe; it is per network, and
- * a reset devnet needs a fresh `just settings-init`.
+ * Where a deployment is persisted: `../deployments/<network>.json`. It names
+ * public chain data (a seed UTxO and a key hash), so committing it is safe.
+ * A reset devnet needs a fresh deploy and is never committed.
  */
-export const DEPLOYMENT_FILE = "settings.json";
+export const deploymentFile = (label: string) => `../deployments/${label}.json`;
 
-export function loadDeployment(path = DEPLOYMENT_FILE): SettingsDeployment | null {
+export type DeploymentRecord = SettingsDeployment & {
+  network: string;
+  /** Derived, kept for readers: the script hashes of this deployment. */
+  deedHash?: string;
+  marketHash?: string;
+  marketAddress?: string;
+  settingsPolicy?: string;
+  txs?: Record<string, string>;
+};
+
+export function loadDeployment(path: string): DeploymentRecord | null {
   if (!existsSync(path)) return null;
-  return JSON.parse(readFileSync(path, "utf-8")) as SettingsDeployment;
+  return JSON.parse(readFileSync(path, "utf-8")) as DeploymentRecord;
 }
 
-export function saveDeployment(
-  deployment: SettingsDeployment,
-  path = DEPLOYMENT_FILE,
-): void {
+export function saveDeployment(deployment: DeploymentRecord, path: string): void {
+  mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, `${JSON.stringify(deployment, null, 2)}\n`);
 }
 
@@ -180,7 +189,7 @@ export function saveDeployment(
  * Wire up a provider (Yaci devnet or Demeter, per the environment) and a
  * mnemonic-backed MeshWallet. The wallet is initialized and ready to use.
  */
-export async function createWalletFromEnv(env: GiftCardEnv): Promise<{
+export async function createWalletFromEnv(env: UsanceEnv): Promise<{
   wallet: MeshWallet;
   provider: ChainProvider;
 }> {
@@ -197,35 +206,6 @@ export async function createWalletFromEnv(env: GiftCardEnv): Promise<{
   });
   await wallet.init();
   return { wallet, provider };
-}
-
-/**
- * Wire up the provider, the wallet, the Settings instance in `deployment`, and
- * a GiftCardContract gated by it. Backend convenience; a frontend constructs
- * ProtocolSettings / GiftCardContract directly with its own wallet.
- */
-export async function createGiftCardContractFromEnv(options: {
-  env: GiftCardEnv;
-  deployment: SettingsDeployment;
-}): Promise<{
-  contract: GiftCardContract;
-  settings: ProtocolSettings;
-  wallet: MeshWallet;
-  provider: ChainProvider;
-}> {
-  const { env, deployment } = options;
-  const { wallet, provider } = await createWalletFromEnv(env);
-  const network = await resolveNetwork(env, provider);
-
-  const settings = new ProtocolSettings({ provider, wallet, network, deployment });
-  const contract = new GiftCardContract({
-    provider,
-    network,
-    wallet,
-    settings: settings.ref,
-  });
-
-  return { contract, settings, wallet, provider };
 }
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -296,4 +276,29 @@ export async function topupOnDevnet(
     return true;
   }
   return false;
+}
+
+/**
+ * Make a Yaci provider say why the ledger refused a transaction. `YaciProvider`
+ * surfaces rejections as a terse status error; this submits directly and throws
+ * with the response body (script failure, validity interval, value mismatch).
+ * It also accepts any 2xx, as Yaci Store 2.x answers 200 with the hash.
+ */
+export function explainSubmitErrors(provider: YaciProvider, storeUrl: string): YaciProvider {
+  const patch = provider as unknown as Record<string, (...a: unknown[]) => Promise<unknown>>;
+  patch.submitTx = async (txHex: unknown) => {
+    const res = await fetch(`${storeUrl.replace(/\/?$/, "/")}tx/submit`, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain" },
+      body: txHex as string,
+    });
+    const body = await res.text();
+    if (!res.ok) throw new Error(`submitTx rejected: HTTP ${res.status}: ${body}`);
+    try {
+      return JSON.parse(body) as string;
+    } catch {
+      return body;
+    }
+  };
+  return provider;
 }

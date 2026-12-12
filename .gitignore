@@ -42,3 +42,4 @@ devnet/yaci-cli.history
 .vercel/
 test-results/
 playwright-report/
+on-chain/plutus.json

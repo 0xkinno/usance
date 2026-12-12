@@ -1,13 +1,13 @@
-import { mConStr0, serializeData } from "@meshsdk/core";
+import { serializeData } from "@meshsdk/core";
 import { settingsDatumToData } from "@contracts-library/meshjs";
 import { describe, expect, it } from "vitest";
 
 import {
   decodeSettings,
-  protocolSettingsData,
   type SettingsDeployment,
   settingsRefFor,
 } from "./settings.js";
+import { type Terms, termsData } from "./usance.js";
 
 // Offline: Settings script derivation and datum encoding are pure.
 const DEPLOYMENT: SettingsDeployment = {
@@ -19,7 +19,15 @@ const DEPLOYMENT: SettingsDeployment = {
   applyDelay: 0,
 };
 
-describe("ProtocolSettings off-chain", () => {
+const TERMS: Terms = {
+  feeBps: 100,
+  feeAddress: "addr_test1qqted4wm8ps7zlxq5m7zxktmydqtvq9n3n85fxdt57qzq2yleva4dyrhd4n7jnmal326cua9r7mu2qdypt7yyr7jr2fsptn2pj",
+  paused: false,
+  minRecoveryGraceMs: 600_000,
+  maxAssets: 4,
+};
+
+describe("Settings off-chain", () => {
   it("derives the settings NFT and address from a deployment", () => {
     const ref = settingsRefFor(DEPLOYMENT, 0);
     expect(ref.policyId).toMatch(/^[0-9a-f]{56}$/);
@@ -29,43 +37,30 @@ describe("ProtocolSettings off-chain", () => {
 
   it("binds the instance to its seed UTxO", () => {
     const other = { ...DEPLOYMENT, seedUtxo: { ...DEPLOYMENT.seedUtxo, outputIndex: 1 } };
-    expect(settingsRefFor(other, 0).policyId).not.toBe(
-      settingsRefFor(DEPLOYMENT, 0).policyId,
-    );
+    expect(settingsRefFor(other, 0).policyId).not.toBe(settingsRefFor(DEPLOYMENT, 0).policyId);
   });
 
-  it.each([true, false])("round-trips pause_protocol = %s through the datum", (paused) => {
+  it("round-trips the terms and a pending proposal through the datum", () => {
+    const next: Terms = { ...TERMS, paused: true, feeBps: 250 };
     const cbor = serializeData(
       settingsDatumToData({
-        current: protocolSettingsData(paused),
-        next: protocolSettingsData(!paused),
+        current: termsData(TERMS),
+        next: termsData(next),
         nextApply: 1_700_000_000_000,
       }),
       "Mesh",
     );
-    expect(decodeSettings(cbor).state).toEqual({
-      paused,
-      pending: { paused: !paused, applyAfter: 1_700_000_000_000 },
+    expect(decodeSettings(cbor, 0).state).toEqual({
+      terms: TERMS,
+      pending: { terms: next, applyAfter: 1_700_000_000_000 },
     });
   });
 
   it("decodes a datum with no pending proposal", () => {
     const cbor = serializeData(
-      settingsDatumToData({
-        current: protocolSettingsData(false),
-        next: null,
-        nextApply: null,
-      }),
+      settingsDatumToData({ current: termsData(TERMS), next: null, nextApply: null }),
       "Mesh",
     );
-    expect(decodeSettings(cbor).state).toEqual({ paused: false, pending: null });
-  });
-
-  it("rejects a value that is not a ProtocolSettings record", () => {
-    const cbor = serializeData(
-      settingsDatumToData({ current: mConStr0([5]), next: null, nextApply: null }),
-      "Mesh",
-    );
-    expect(() => decodeSettings(cbor)).toThrow(/not a ProtocolSettings record/);
+    expect(decodeSettings(cbor, 0).state).toEqual({ terms: TERMS, pending: null });
   });
 });
