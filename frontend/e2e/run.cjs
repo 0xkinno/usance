@@ -48,14 +48,12 @@ async function noOverflow(p, name) {
     const cards = await p.locator(".deed").count();
     ok(`${label}: board lists deeds from the chain`, cards >= 1, `${cards} cards`);
     await noOverflow(p, `${label}: board`);
-    if (label === "desktop") await p.screenshot({ path: path.join(SHOTS, "board.png") });
 
     await p.locator(".deed a.btn").first().click();
-    await p.waitForSelector("h1.small", { timeout: 40000 });
+    await p.waitForSelector("svg.chart", { timeout: 40000 });
     await p.waitForTimeout(1500);
     ok(`${label}: deed page shows the recovery warning`, /recover/i.test(await p.locator("main").innerText()));
     await noOverflow(p, `${label}: deed`);
-    if (label === "desktop") await p.screenshot({ path: path.join(SHOTS, "deed.png"), fullPage: true });
 
     await p.goto(`${BASE}/#/proof`);
     await p.waitForSelector("table", { timeout: 20000 });
@@ -65,7 +63,6 @@ async function noOverflow(p, name) {
     const links = await p.locator("main a[href*='cexplorer'], main a[href*='cardanoscan']").count();
     ok(`${label}: proof rows link to the explorer`, links >= 13, `${links} links`);
     await noOverflow(p, `${label}: proof`);
-    if (label === "desktop") await p.screenshot({ path: path.join(SHOTS, "proof.png"), fullPage: true });
 
     for (const route of ["how", "start", "issue", "mine"]) {
       await p.goto(`${BASE}/#/${route}`);
