@@ -1,0 +1,50 @@
+[
+  {
+    "step": "settings launched",
+    "tx": "f015fdd8eb3cd025df65f50a7641c46ca2d54a2c9cd8ce9913a407008761c4dd"
+  },
+  {
+    "step": "deed script registered",
+    "tx": "8d2b3d381323ba5c4985589e51153c6d21abe323bcd09606c5c78bd60ae41a0e"
+  },
+  {
+    "step": "issued 75ee04ea (40 ADA over 15 min)",
+    "tx": "d2e41b464361c2fb47b556af77eff0fba8f91f83b3821041aa3737cd788c7d4b"
+  },
+  {
+    "step": "issued 76846226 (30 ADA over 15 min)",
+    "tx": "09a9518c3039767f8ff2eebd75a9da768e44f2fe078e904432a33eac334259af"
+  },
+  {
+    "step": "issued cbdc46f0 (25 ADA over 60 min)",
+    "tx": "2d7449acb78c04d9a6402ac86d4d71190f197801e8e9f2fb94eeed5a70f34cb2"
+  },
+  {
+    "step": "issued fa81e958 (20 ADA over 60 min)",
+    "tx": "ebc735e86e03f9b7f24b640a10d41f66ab585c2c9794870ece61076114a6b015"
+  },
+  {
+    "step": "listed 75ee04ea",
+    "tx": "dff512954a57db18f8f552a310db6de7bd810f10cad876ba57f11b74cb30159e"
+  },
+  {
+    "step": "listed 76846226",
+    "tx": "ca4fb4617ff993004179b8ed78adc6b09d896b130c2b3bd1fb1cc323a2f1bcfd"
+  },
+  {
+    "step": "listed fa81e958",
+    "tx": "84bb68a6eeada2a761a885cd7a82aa332a3d001503b1bb5befb84b49dd796994"
+  },
+  {
+    "step": "bought 75ee04ea",
+    "tx": "5767c19d806e00b32545c98d2bbf1d8b8223bdcf205206fabd80062604605064"
+  },
+  {
+    "step": "claimed 75ee04ea",
+    "tx": "4ed1e398a1ca8232df3657aacf90e4b6babbb051e53c70f69db81fd732c9fc0d"
+  },
+  {
+    "step": "split a plain UTxO for the attacker",
+    "tx": "a7d9b967316dba8963f9962c89d9b741c70c50f50e5de456406b91892837ef08"
+  }
+]

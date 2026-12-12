@@ -1,0 +1,213 @@
+{
+  "names": [
+    "75ee04ea41c4288b5bfdc4ab36bc6fb602adf0575e67ba17bb521b96",
+    "76846226ebb5e68491e3149544ed8c7c8dcebfde51dadba8dcf98d50",
+    "cbdc46f07c0208639db17e05967a0acc15349335b558123e755ab997",
+    "fa81e95896533985f47539eb284c9de11a989509c37c6d6232c0e1e2"
+  ],
+  "flow": [
+    {
+      "key": "settings",
+      "step": "settings launched",
+      "tx": "f015fdd8eb3cd025df65f50a7641c46ca2d54a2c9cd8ce9913a407008761c4dd"
+    },
+    {
+      "key": "register",
+      "step": "deed script registered",
+      "tx": "8d2b3d381323ba5c4985589e51153c6d21abe323bcd09606c5c78bd60ae41a0e"
+    },
+    {
+      "key": "issue1",
+      "step": "issued 75ee04ea (40 ADA over 15 min)",
+      "tx": "d2e41b464361c2fb47b556af77eff0fba8f91f83b3821041aa3737cd788c7d4b"
+    },
+    {
+      "key": "issue2",
+      "step": "issued 76846226 (30 ADA over 15 min)",
+      "tx": "09a9518c3039767f8ff2eebd75a9da768e44f2fe078e904432a33eac334259af"
+    },
+    {
+      "key": "issue3",
+      "step": "issued cbdc46f0 (25 ADA over 60 min)",
+      "tx": "2d7449acb78c04d9a6402ac86d4d71190f197801e8e9f2fb94eeed5a70f34cb2"
+    },
+    {
+      "key": "issue4",
+      "step": "issued fa81e958 (20 ADA over 60 min)",
+      "tx": "ebc735e86e03f9b7f24b640a10d41f66ab585c2c9794870ece61076114a6b015"
+    },
+    {
+      "key": "list-75ee04ea41c4288b5bfdc4ab36bc6fb602adf0575e67ba17bb521b96",
+      "step": "listed 75ee04ea",
+      "tx": "dff512954a57db18f8f552a310db6de7bd810f10cad876ba57f11b74cb30159e"
+    },
+    {
+      "key": "list-76846226ebb5e68491e3149544ed8c7c8dcebfde51dadba8dcf98d50",
+      "step": "listed 76846226",
+      "tx": "ca4fb4617ff993004179b8ed78adc6b09d896b130c2b3bd1fb1cc323a2f1bcfd"
+    },
+    {
+      "key": "list-fa81e95896533985f47539eb284c9de11a989509c37c6d6232c0e1e2",
+      "step": "listed fa81e958",
+      "tx": "84bb68a6eeada2a761a885cd7a82aa332a3d001503b1bb5befb84b49dd796994"
+    },
+    {
+      "key": "buy",
+      "step": "bought 75ee04ea",
+      "tx": "5767c19d806e00b32545c98d2bbf1d8b8223bdcf205206fabd80062604605064"
+    },
+    {
+      "key": "claim",
+      "step": "claimed 75ee04ea",
+      "tx": "4ed1e398a1ca8232df3657aacf90e4b6babbb051e53c70f69db81fd732c9fc0d"
+    },
+    {
+      "key": "split",
+      "step": "split a plain UTxO for the attacker",
+      "tx": "a7d9b967316dba8963f9962c89d9b741c70c50f50e5de456406b91892837ef08"
+    }
+  ],
+  "costs": [
+    {
+      "action": "launch settings",
+      "mem": 122737,
+      "steps": 44845068,
+      "fee": 314505,
+      "size": 3382,
+      "tx": "f015fdd8eb3cd025df65f50a7641c46ca2d54a2c9cd8ce9913a407008761c4dd"
+    },
+    {
+      "action": "register deed script",
+      "mem": 19849,
+      "steps": 5053712,
+      "fee": 359687,
+      "size": 4609,
+      "tx": "8d2b3d381323ba5c4985589e51153c6d21abe323bcd09606c5c78bd60ae41a0e"
+    },
+    {
+      "action": "issue",
+      "mem": 313811,
+      "steps": 117889951,
+      "fee": 400624,
+      "size": 4969,
+      "tx": "d2e41b464361c2fb47b556af77eff0fba8f91f83b3821041aa3737cd788c7d4b"
+    },
+    {
+      "action": "issue",
+      "mem": 313811,
+      "steps": 117889951,
+      "fee": 404804,
+      "size": 5064,
+      "tx": "09a9518c3039767f8ff2eebd75a9da768e44f2fe078e904432a33eac334259af"
+    },
+    {
+      "action": "issue",
+      "mem": 313811,
+      "steps": 117889951,
+      "fee": 407532,
+      "size": 5126,
+      "tx": "2d7449acb78c04d9a6402ac86d4d71190f197801e8e9f2fb94eeed5a70f34cb2"
+    },
+    {
+      "action": "issue",
+      "mem": 313811,
+      "steps": 117889951,
+      "fee": 410260,
+      "size": 5188,
+      "tx": "ebc735e86e03f9b7f24b640a10d41f66ab585c2c9794870ece61076114a6b015"
+    },
+    {
+      "action": "list",
+      "mem": 0,
+      "steps": 0,
+      "fee": 182573,
+      "size": 618,
+      "tx": "dff512954a57db18f8f552a310db6de7bd810f10cad876ba57f11b74cb30159e"
+    },
+    {
+      "action": "list",
+      "mem": 0,
+      "steps": 0,
+      "fee": 181209,
+      "size": 587,
+      "tx": "ca4fb4617ff993004179b8ed78adc6b09d896b130c2b3bd1fb1cc323a2f1bcfd"
+    },
+    {
+      "action": "list",
+      "mem": 0,
+      "steps": 0,
+      "fee": 179845,
+      "size": 556,
+      "tx": "84bb68a6eeada2a761a885cd7a82aa332a3d001503b1bb5befb84b49dd796994"
+    },
+    {
+      "action": "buy",
+      "mem": 208025,
+      "steps": 78989658,
+      "fee": 300284,
+      "size": 2891,
+      "tx": "5767c19d806e00b32545c98d2bbf1d8b8223bdcf205206fabd80062604605064"
+    },
+    {
+      "action": "claim",
+      "mem": 336575,
+      "steps": 129430013,
+      "fee": 485798,
+      "size": 6856,
+      "tx": "4ed1e398a1ca8232df3657aacf90e4b6babbb051e53c70f69db81fd732c9fc0d"
+    }
+  ],
+  "refusals": [
+    {
+      "id": "claim-without-deed",
+      "rule": "A1",
+      "goal": "Claim another holder's lock without holding its deed",
+      "refusedBy": "scripts",
+      "reason": "Reward[0] failed: Error evaluated script: 64489fbac4dbdb3346ab507d110f02e4b9184cae5b45fc947d9b5741 spent budget: { mem: 125200, steps: 42980625 }",
+      "tx": "d95c40b183ef9fa1ee074d098c77a2563d73aeee25f0a9fdd190217b8bfa632e",
+      "at": "2026-12-12T17:16:24.547Z"
+    },
+    {
+      "id": "claim-b-with-deed-a",
+      "rule": "A1",
+      "goal": "Hold deed A and claim lock B",
+      "refusedBy": "scripts",
+      "reason": "Reward[0] failed: Error evaluated script: 64489fbac4dbdb3346ab507d110f02e4b9184cae5b45fc947d9b5741 spent budget: { mem: 153457, steps: 52730758 }",
+      "tx": "f8c111d68dd477710833eeebb51087365f23a9d473b62f5b1e614f1f37a5224c",
+      "at": "2026-12-12T17:16:41.228Z"
+    },
+    {
+      "id": "drain-two-locks-one-deed",
+      "rule": "A1",
+      "goal": "Claim your own lock and another lock under one deed",
+      "refusedBy": "scripts",
+      "reason": "Reward[0] failed: Error evaluated script: 64489fbac4dbdb3346ab507d110f02e4b9184cae5b45fc947d9b5741 spent budget: { mem: 161373, steps: 56602757 }",
+      "tx": "3a6eabbaff290d9ba0706498d8b651787bbfa3ab338db6770471e9811afdc458",
+      "at": "2026-12-12T17:16:57.252Z"
+    },
+    {
+      "id": "buy-underpay-seller",
+      "rule": "M4",
+      "goal": "Buy a deed and pay the seller one lovelace short",
+      "refusedBy": "NOT REFUSED"
+    },
+    {
+      "id": "buy-fee-to-attacker",
+      "rule": "M5",
+      "goal": "Buy a deed and send the fee to yourself",
+      "refusedBy": "scripts",
+      "reason": "Spend[1] failed: Error evaluated script: b9c4d818e5d80e744c0dfa4c055393da292a5a55ff8624839b6713a5 spent budget: { mem: 212820, steps: 82305485 }",
+      "tx": "8c7daf8d5450a845f04bd2a7c6a592c76e0fe3dcc4e8c27cfc53cfb4909cebfd",
+      "at": "2026-12-12T17:17:32.390Z"
+    },
+    {
+      "id": "buy-untagged-payment",
+      "rule": "M4",
+      "goal": "Buy a deed with payments that carry no tag",
+      "refusedBy": "scripts",
+      "reason": "Spend[1] failed: Error evaluated script: b9c4d818e5d80e744c0dfa4c055393da292a5a55ff8624839b6713a5 spent budget: { mem: 200791, steps: 79521636 }",
+      "tx": "ce1b645ce97d8ef6f888f4486964368a6d9402ae3e77d0477236b90ea40a43ec",
+      "at": "2026-12-12T17:17:45.632Z"
+    }
+  ]
+}

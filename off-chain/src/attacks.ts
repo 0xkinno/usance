@@ -181,13 +181,17 @@ export const ATTACKS: Attack[] = [
     goal: "Buy a deed and pay the seller one lovelace short",
     build: (c) => {
       const l = c.listings[0];
+      // The fee output is rounded up to the ledger floor (finding F8), and when the seller is also
+      // the fee address the market counts both payments together, so the short payment is taken
+      // from the floor-sized fee, not from the raw fee.
       const fee = feeOf(l.listing.price, c.terms.feeBps);
+      const paidFee = fee > MIN_TAGGED_LOVELACE ? fee : MIN_TAGGED_LOVELACE;
       return [
         market(c, l),
         referenceInput({ utxo: c.settingsUtxo, label: "settings" }),
         output({
           address: l.listing.payTo,
-          value: { lovelace: l.listing.price - fee - 1n },
+          value: { lovelace: l.listing.price - paidFee - 1n },
           datum: { type: "inline", data: tag(l) },
         }),
         pay(c.terms.feeAddress, fee, tag(l)),

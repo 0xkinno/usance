@@ -1,0 +1,107 @@
+[
+  {
+    "id": "claim-without-deed",
+    "rule": "A1",
+    "goal": "Claim another holder's lock without holding its deed",
+    "refusedBy": "scripts",
+    "reason": "Reward[0] failed: Error evaluated script: 64489fbac4dbdb3346ab507d110f02e4b9184cae5b45fc947d9b5741 spent budget: { mem: 125200, steps: 42980625 }",
+    "tx": "5ad2138d9c406654752274f1528135e37e9187819cac4a8b1cd8e176bd495455",
+    "at": "2026-12-12T17:14:32.316Z"
+  },
+  {
+    "id": "claim-b-with-deed-a",
+    "rule": "A1",
+    "goal": "Hold deed A and claim lock B",
+    "refusedBy": "scripts",
+    "reason": "Reward[0] failed: Error evaluated script: 64489fbac4dbdb3346ab507d110f02e4b9184cae5b45fc947d9b5741 spent budget: { mem: 153457, steps: 52730758 }",
+    "submitError": "{\"data\":{\"contents\":{\"contents\":{\"contents\":{\"era\":\"ShelleyBasedEraConway\",\"error\":[\"ConwayUtxowFailure (UtxoFailure (InsufficientCollateral (DeltaCoin (-58193656)) (Coin 1806344)))\",\"ConwayUtxowFailure (UtxoFailure (IncorrectTotalCollateralField (DeltaCoin (-58193656)) (Coin 1806344)))\",\"ConwayUtxowFailure (UtxoFailure NoCollateralInputs)\",\"ConwayUtxowFailure (UtxoFailure (BadInputsUTxO (NonEmptySet (fromList [TxIn (TxId {unTxId = SafeHash \\\"a7d9b967316dba8963f9962c89d9b741c70c50f50e5de456406b91892837ef08\\\"}) (TxIx {unTxIx = 0})]))))\"],\"kind\":\"ShelleyTxValidationError\"},\"tag\":\"TxValidationErrorInCardanoMode\"},\"tag\":\"TxCmdTxSubmitValidationError\"},\"tag\":\"TxSubmitFail\"},\"headers\":{\"transfer-encoding\":\"chunked\",\"date\":\"Sat, 12 Dec 2026 17:14:38 GMT\",\"access-control-allow-origin\":\"*\",\"vary\":\"Origin\",\"access-control-allow-headers\":\"Content-Type, Accept, Authorization\",\"access-control-allow-methods\":\"GET, HEAD, OPTIONS, POST, PATCH\",\"access-control-max-age\":\"600\",\"x-frame-options\":\"DENY\",\"connection\":\"close\"},\"status\":400}"
+  },
+  {
+    "id": "drain-two-locks-one-deed",
+    "rule": "A1",
+    "goal": "Claim your own lock and another lock under one deed",
+    "refusedBy": "scripts",
+    "reason": "Reward[0] failed: Error evaluated script: 64489fbac4dbdb3346ab507d110f02e4b9184cae5b45fc947d9b5741 spent budget: { mem: 161373, steps: 56602757 }",
+    "submitError": "{\"data\":{\"contents\":{\"contents\":{\"contents\":{\"era\":\"ShelleyBasedEraConway\",\"error\":[\"ConwayUtxowFailure (UtxoFailure (InsufficientCollateral (DeltaCoin (-57615316)) (Coin 2384684)))\",\"ConwayUtxowFailure (UtxoFailure (IncorrectTotalCollateralField (DeltaCoin (-57615316)) (Coin 2384684)))\",\"ConwayUtxowFailure (UtxoFailure NoCollateralInputs)\",\"ConwayUtxowFailure (UtxoFailure (BadInputsUTxO (fromList [TxIn (TxId {unTxId = SafeHash \\\"a7d9b967316dba8963f9962c89d9b741c70c50f50e5de456406b91892837ef08\\\"}) (TxIx {unTxIx = 0})])))\"],\"kind\":\"ShelleyTxValidationError\"},\"tag\":\"TxValidationErrorInCardanoMode\"},\"tag\":\"TxCmdTxSubmitValidationError\"},\"tag\":\"TxSubmitFail\"},\"headers\":{\"transfer-encoding\":\"chunked\",\"date\":\"Sat, 12 Dec 2026 17:14:43 GMT\",\"access-control-allow-origin\":\"*\",\"vary\":\"Origin\",\"access-control-allow-headers\":\"Content-Type, Accept, Authorization\",\"access-control-allow-methods\":\"GET, HEAD, OPTIONS, POST, PATCH\",\"access-control-max-age\":\"600\",\"x-frame-options\":\"DENY\",\"connection\":\"close\"},\"status\":400}"
+  },
+  {
+    "id": "buy-underpay-seller",
+    "rule": "M4",
+    "goal": "Buy a deed and pay the seller one lovelace short",
+    "refusedBy": "NOT REFUSED"
+  },
+  {
+    "id": "buy-fee-to-attacker",
+    "rule": "M5",
+    "goal": "Buy a deed and send the fee to yourself",
+    "refusedBy": "scripts",
+    "reason": "Spend[1] failed: Error evaluated script: b9c4d818e5d80e744c0dfa4c055393da292a5a55ff8624839b6713a5 spent budget: { mem: 212820, steps: 82305485 }",
+    "tx": "f3857d914d816a053f15a0edc2c1e0b433848742ed75d54bc47b1c8cfee60c59",
+    "at": "2026-12-12T17:14:48.415Z"
+  },
+  {
+    "id": "buy-untagged-payment",
+    "rule": "M4",
+    "goal": "Buy a deed with payments that carry no tag",
+    "refusedBy": "scripts",
+    "reason": "Spend[1] failed: Error evaluated script: b9c4d818e5d80e744c0dfa4c055393da292a5a55ff8624839b6713a5 spent budget: { mem: 200791, steps: 79521636 }",
+    "submitError": "{\"data\":{\"contents\":{\"contents\":{\"contents\":{\"era\":\"ShelleyBasedEraConway\",\"error\":[\"ConwayUtxowFailure (UtxoFailure (InsufficientCollateral (DeltaCoin (-57212756)) (Coin 987500)))\",\"ConwayUtxowFailure (UtxoFailure (IncorrectTotalCollateralField (DeltaCoin (-57212756)) (Coin 987500)))\",\"ConwayUtxowFailure (UtxoFailure NoCollateralInputs)\",\"ConwayUtxowFailure (UtxoFailure (BadInputsUTxO (NonEmptySet (fromList [TxIn (TxId {unTxId = SafeHash \\\"5ad2138d9c406654752274f1528135e37e9187819cac4a8b1cd8e176bd495455\\\"}) (TxIx {unTxIx = 2})]))))\",\"ConwayUtxowFailure (UtxoFailure (ValueNotConservedUTxO Mismatch (RelEQ) {supplied: MaryValue (Coin 1823130) (MultiAsset (fromList [(PolicyID {policyID = ScriptHash \\\"64489fbac4dbdb3346ab507d110f02e4b9184cae5b45fc947d9b5741\\\"},fromList [(\\\"76846226ebb5e68491e3149544ed8c7c8dcebfde51dadba8dcf98d50\\\",1)])])), expected: MaryValue (Coin 60023386) (MultiAsset (fromList [(PolicyID {policyID = ScriptHash \\\"64489fbac4dbdb3346ab507d110f02e4b9184cae5b45fc947d9b5741\\\"},fromList [(\\\"76846226ebb5e68491e3149544ed8c7c8dcebfde51dadba8dcf98d50\\\",1)])]))}))\",\"ConwayUtxowFailure (UtxoFailure (UtxosFailure (CollectErrors (BadTranslation (BabbageContextError (AlonzoContextError (TranslationLogicMissingInput (TxIn (TxId {unTxId = SafeHash \\\"5ad2138d9c406654752274f1528135e37e9187819cac4a8b1cd8e176bd495455\\\"}) (TxIx {unTxIx = 2}))))) :| []))))\"],\"kind\":\"ShelleyTxValidationError\"},\"tag\":\"TxValidationErrorInCardanoMode\"},\"tag\":\"TxCmdTxSubmitValidationError\"},\"tag\":\"TxSubmitFail\"},\"headers\":{\"transfer-encoding\":\"chunked\",\"date\":\"Sat, 12 Dec 2026 17:14:52 GMT\",\"access-control-allow-origin\":\"*\",\"vary\":\"Origin\",\"access-control-allow-headers\":\"Content-Type, Accept, Authorization\",\"access-control-allow-methods\":\"GET, HEAD, OPTIONS, POST, PATCH\",\"access-control-max-age\":\"600\",\"x-frame-options\":\"DENY\",\"connection\":\"close\"},\"status\":400}"
+  },
+  {
+    "id": "buy-two-with-one-payment",
+    "rule": "M4 (tagged outputs)",
+    "goal": "Buy two deeds and pay once, tagged for the first",
+    "refusedBy": "scripts",
+    "reason": "Spend[1] failed: Error evaluated script: b9c4d818e5d80e744c0dfa4c055393da292a5a55ff8624839b6713a5 spent budget: { mem: 200791, steps: 80449122 }",
+    "submitError": "{\"data\":{\"contents\":{\"contents\":{\"contents\":{\"era\":\"ShelleyBasedEraConway\",\"error\":[\"ConwayUtxowFailure (UtxoFailure (InsufficientCollateral (DeltaCoin (-56638310)) (Coin 1561946)))\",\"ConwayUtxowFailure (UtxoFailure (IncorrectTotalCollateralField (DeltaCoin (-56638310)) (Coin 1561946)))\",\"ConwayUtxowFailure (UtxoFailure NoCollateralInputs)\",\"ConwayUtxowFailure (UtxoFailure (BadInputsUTxO (NonEmptySet (fromList [TxIn (TxId {unTxId = SafeHash \\\"5ad2138d9c406654752274f1528135e37e9187819cac4a8b1cd8e176bd495455\\\"}) (TxIx {unTxIx = 2})]))))\",\"ConwayUtxowFailure (UtxoFailure (ValueNotConservedUTxO Mismatch (RelEQ) {supplied: MaryValue (Coin 3646260) (MultiAsset (fromList [(PolicyID {policyID = ScriptHash \\\"64489fbac4dbdb3346ab507d110f02e4b9184cae5b45fc947d9b5741\\\"},fromList [(\\\"76846226ebb5e68491e3149544ed8c7c8dcebfde51dadba8dcf98d50\\\",1),(\\\"fa81e95896533985f47539eb284c9de11a989509c37c6d6232c0e1e2\\\",1)])])), expected: MaryValue (Coin 61846516) (MultiAsset (fromList [(PolicyID {policyID = ScriptHash \\\"64489fbac4dbdb3346ab507d110f02e4b9184cae5b45fc947d9b5741\\\"},fromList [(\\\"76846226ebb5e68491e3149544ed8c7c8dcebfde51dadba8dcf98d50\\\",1),(\\\"fa81e95896533985f47539eb284c9de11a989509c37c6d6232c0e1e2\\\",1)])]))}))\",\"ConwayUtxowFailure (UtxoFailure (UtxosFailure (CollectErrors (BadTranslation (BabbageContextError (AlonzoContextError (TranslationLogicMissingInput (TxIn (TxId {unTxId = SafeHash \\\"5ad2138d9c406654752274f1528135e37e9187819cac4a8b1cd8e176bd495455\\\"}) (TxIx {unTxIx = 2}))))) :| []))))\"],\"kind\":\"ShelleyTxValidationError\"},\"tag\":\"TxValidationErrorInCardanoMode\"},\"tag\":\"TxCmdTxSubmitValidationError\"},\"tag\":\"TxSubmitFail\"},\"headers\":{\"transfer-encoding\":\"chunked\",\"date\":\"Sat, 12 Dec 2026 17:14:57 GMT\",\"access-control-allow-origin\":\"*\",\"vary\":\"Origin\",\"access-control-allow-headers\":\"Content-Type, Accept, Authorization\",\"access-control-allow-methods\":\"GET, HEAD, OPTIONS, POST, PATCH\",\"access-control-max-age\":\"600\",\"x-frame-options\":\"DENY\",\"connection\":\"close\"},\"status\":400}"
+  },
+  {
+    "id": "buy-with-deed-claim",
+    "rule": "M7",
+    "goal": "Buy a deed and withdraw from the deed script in the same transaction",
+    "refusedBy": "scripts",
+    "reason": "Spend[0] failed: Error evaluated script: b9c4d818e5d80e744c0dfa4c055393da292a5a55ff8624839b6713a5 spent budget: { mem: 163164, steps: 57726797 }",
+    "tx": "2b440afd9de1839bbbe34aa6190fcbc6c199dda80ccc1e57629d91d26334eab9",
+    "at": "2026-12-12T17:15:03.415Z"
+  },
+  {
+    "id": "issue-short-lock",
+    "rule": "I7",
+    "goal": "Issue a deed whose lock holds less than its schedule promises",
+    "refusedBy": "scripts",
+    "reason": "Mint[0] failed: Error evaluated script: 64489fbac4dbdb3346ab507d110f02e4b9184cae5b45fc947d9b5741 spent budget: { mem: 276873, steps: 102814635 }",
+    "submitError": "{\"data\":{\"contents\":{\"contents\":{\"contents\":{\"era\":\"ShelleyBasedEraConway\",\"error\":[\"ConwayMempoolFailure \\\"All inputs are spent. Transaction has probably already been included\\\"\"],\"kind\":\"ShelleyTxValidationError\"},\"tag\":\"TxValidationErrorInCardanoMode\"},\"tag\":\"TxCmdTxSubmitValidationError\"},\"tag\":\"TxSubmitFail\"},\"headers\":{\"transfer-encoding\":\"chunked\",\"date\":\"Sat, 12 Dec 2026 17:15:08 GMT\",\"access-control-allow-origin\":\"*\",\"vary\":\"Origin\",\"access-control-allow-headers\":\"Content-Type, Accept, Authorization\",\"access-control-allow-methods\":\"GET, HEAD, OPTIONS, POST, PATCH\",\"access-control-max-age\":\"600\",\"x-frame-options\":\"DENY\",\"connection\":\"close\"},\"status\":400}"
+  },
+  {
+    "id": "issue-unbound-lock",
+    "rule": "I3",
+    "goal": "Issue a deed but put the lock at an address with no deed name",
+    "refusedBy": "scripts",
+    "reason": "Mint[0] failed: Error evaluated script: 64489fbac4dbdb3346ab507d110f02e4b9184cae5b45fc947d9b5741 spent budget: { mem: 154685, steps: 58519790 }",
+    "submitError": "{\"data\":{\"contents\":{\"contents\":{\"contents\":{\"era\":\"ShelleyBasedEraConway\",\"error\":[\"ConwayMempoolFailure \\\"All inputs are spent. Transaction has probably already been included\\\"\"],\"kind\":\"ShelleyTxValidationError\"},\"tag\":\"TxValidationErrorInCardanoMode\"},\"tag\":\"TxCmdTxSubmitValidationError\"},\"tag\":\"TxSubmitFail\"},\"headers\":{\"transfer-encoding\":\"chunked\",\"date\":\"Sat, 12 Dec 2026 17:15:14 GMT\",\"access-control-allow-origin\":\"*\",\"vary\":\"Origin\",\"access-control-allow-headers\":\"Content-Type, Accept, Authorization\",\"access-control-allow-methods\":\"GET, HEAD, OPTIONS, POST, PATCH\",\"access-control-max-age\":\"600\",\"x-frame-options\":\"DENY\",\"connection\":\"close\"},\"status\":400}"
+  },
+  {
+    "id": "issue-key-beneficiary",
+    "rule": "I4",
+    "goal": "Issue a deed whose lock pays a key, not the deed",
+    "refusedBy": "scripts",
+    "reason": "Mint[0] failed: Error evaluated script: 64489fbac4dbdb3346ab507d110f02e4b9184cae5b45fc947d9b5741 spent budget: { mem: 192469, steps: 72061853 }",
+    "submitError": "{\"data\":{\"contents\":{\"contents\":{\"contents\":{\"era\":\"ShelleyBasedEraConway\",\"error\":[\"ConwayMempoolFailure \\\"All inputs are spent. Transaction has probably already been included\\\"\"],\"kind\":\"ShelleyTxValidationError\"},\"tag\":\"TxValidationErrorInCardanoMode\"},\"tag\":\"TxCmdTxSubmitValidationError\"},\"tag\":\"TxSubmitFail\"},\"headers\":{\"transfer-encoding\":\"chunked\",\"date\":\"Sat, 12 Dec 2026 17:15:18 GMT\",\"access-control-allow-origin\":\"*\",\"vary\":\"Origin\",\"access-control-allow-headers\":\"Content-Type, Accept, Authorization\",\"access-control-allow-methods\":\"GET, HEAD, OPTIONS, POST, PATCH\",\"access-control-max-age\":\"600\",\"x-frame-options\":\"DENY\",\"connection\":\"close\"},\"status\":400}"
+  },
+  {
+    "id": "issue-recovery-inside-grace",
+    "rule": "I5",
+    "goal": "Issue a deed the locker can recover from before the grace has passed",
+    "refusedBy": "scripts",
+    "reason": "Mint[0] failed: Error evaluated script: 64489fbac4dbdb3346ab507d110f02e4b9184cae5b45fc947d9b5741 spent budget: { mem: 220247, steps: 82746816 }",
+    "submitError": "{\"data\":{\"contents\":{\"contents\":{\"contents\":{\"era\":\"ShelleyBasedEraConway\",\"error\":[\"ConwayMempoolFailure \\\"All inputs are spent. Transaction has probably already been included\\\"\"],\"kind\":\"ShelleyTxValidationError\"},\"tag\":\"TxValidationErrorInCardanoMode\"},\"tag\":\"TxCmdTxSubmitValidationError\"},\"tag\":\"TxSubmitFail\"},\"headers\":{\"transfer-encoding\":\"chunked\",\"date\":\"Sat, 12 Dec 2026 17:15:24 GMT\",\"access-control-allow-origin\":\"*\",\"vary\":\"Origin\",\"access-control-allow-headers\":\"Content-Type, Accept, Authorization\",\"access-control-allow-methods\":\"GET, HEAD, OPTIONS, POST, PATCH\",\"access-control-max-age\":\"600\",\"x-frame-options\":\"DENY\",\"connection\":\"close\"},\"status\":400}"
+  },
+  {
+    "id": "deregister-shared-credential",
+    "rule": "publish handler",
+    "goal": "Deregister the deed script so no lock can ever be claimed",
+    "refusedBy": "scripts",
+    "reason": "Cert[0] failed: Error evaluated script: 64489fbac4dbdb3346ab507d110f02e4b9184cae5b45fc947d9b5741 spent budget: { mem: 19849, steps: 5053712 }",
+    "submitError": "{\"data\":{\"contents\":{\"contents\":{\"contents\":{\"era\":\"ShelleyBasedEraConway\",\"error\":[\"ConwayMempoolFailure \\\"All inputs are spent. Transaction has probably already been included\\\"\"],\"kind\":\"ShelleyTxValidationError\"},\"tag\":\"TxValidationErrorInCardanoMode\"},\"tag\":\"TxCmdTxSubmitValidationError\"},\"tag\":\"TxSubmitFail\"},\"headers\":{\"transfer-encoding\":\"chunked\",\"date\":\"Sat, 12 Dec 2026 17:15:28 GMT\",\"access-control-allow-origin\":\"*\",\"vary\":\"Origin\",\"access-control-allow-headers\":\"Content-Type, Accept, Authorization\",\"access-control-allow-methods\":\"GET, HEAD, OPTIONS, POST, PATCH\",\"access-control-max-age\":\"600\",\"x-frame-options\":\"DENY\",\"connection\":\"close\"},\"status\":400}"
+  }
+]

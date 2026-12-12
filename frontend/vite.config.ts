@@ -20,6 +20,7 @@ export default defineConfig({
     }),
   ],
   server: { fs: { allow: [".."] }, proxy: { "/koios": { target: "https://preprod.koios.rest", changeOrigin: true, rewrite: (p) => p.replace(/^\/koios/, "/api/v1") } } },
+  preview: { proxy: { "/koios": { target: "https://preprod.koios.rest", changeOrigin: true, rewrite: (p) => p.replace(/^\/koios/, "/api/v1") } } },
   build: { target: "es2022", chunkSizeWarningLimit: 4000, commonjsOptions: { strictRequires: true, include: [/node_modules/, /off-chain\/node_modules/] } },
   define: { global: "globalThis" },
   resolve: {

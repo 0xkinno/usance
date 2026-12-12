@@ -1,0 +1,79 @@
+[
+  {
+    "action": "launch settings",
+    "mem": 122737,
+    "steps": 44845068,
+    "fee": 314505,
+    "size": 3382
+  },
+  {
+    "action": "register deed script",
+    "mem": 19849,
+    "steps": 5053712,
+    "fee": 359687,
+    "size": 4609
+  },
+  {
+    "action": "issue",
+    "mem": 313811,
+    "steps": 117889951,
+    "fee": 400624,
+    "size": 4969
+  },
+  {
+    "action": "issue",
+    "mem": 313811,
+    "steps": 117889951,
+    "fee": 404804,
+    "size": 5064
+  },
+  {
+    "action": "issue",
+    "mem": 313811,
+    "steps": 117889951,
+    "fee": 407532,
+    "size": 5126
+  },
+  {
+    "action": "issue",
+    "mem": 313811,
+    "steps": 117889951,
+    "fee": 410260,
+    "size": 5188
+  },
+  {
+    "action": "list",
+    "mem": 0,
+    "steps": 0,
+    "fee": 182573,
+    "size": 618
+  },
+  {
+    "action": "list",
+    "mem": 0,
+    "steps": 0,
+    "fee": 181209,
+    "size": 587
+  },
+  {
+    "action": "list",
+    "mem": 0,
+    "steps": 0,
+    "fee": 179845,
+    "size": 556
+  },
+  {
+    "action": "buy",
+    "mem": 208025,
+    "steps": 78989658,
+    "fee": 300284,
+    "size": 2891
+  },
+  {
+    "action": "claim",
+    "mem": 336575,
+    "steps": 129430013,
+    "fee": 485798,
+    "size": 6856
+  }
+]
