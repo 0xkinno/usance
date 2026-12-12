@@ -3,3 +3,4 @@
 export * from "./index.js";
 export { BlockfrostProvider, deserializeAddress, KoiosProvider, MeshWallet } from "@meshsdk/core";
 export type { BuiltTx } from "@meshsdk/core";
+export { Serialization } from "@meshsdk/core-cst";

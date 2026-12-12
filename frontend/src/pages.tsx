@@ -1,6 +1,7 @@
 import { HeroArt } from "./hero";
-import { useCallback, useEffect, useState, type ReactNode } from "react";
-import type { BuiltTx } from "usance-lib";
+import { assetOf, discount, qty, StreamCounter, useChainClock, useDemo, VestChart, type Asset } from "./deedui";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { Serialization, type BuiltTx } from "usance-lib";
 import { feeOf, type DeedLock, type ListedDeed } from "usance-lib";
 
 import { ada, addrUrl, chainTime, getProvider, short, span, txUrl, when } from "./chain";
@@ -8,17 +9,20 @@ import { useApp } from "./state";
 
 // ---------------------------------------------------------------- shared
 
-type Step = { phase: "idle" | "building" | "signing" | "submitted" | "done" | "error"; tx?: string; error?: string };
+type Preview = { title: string; leaves: string[]; arrives: string[]; rule: string };
+type Step = { phase: "idle" | "building" | "review" | "signing" | "submitted" | "done" | "error"; tx?: string; error?: string; review?: Preview & { fee: bigint } };
 
-/** Build, sign and submit a transaction, and say what is happening at each step. */
+const feeOfBuilt = (built: BuiltTx): bigint => Serialization.Transaction.fromCbor(built.tx as never).body().fee();
+
+/** Build, show what the transaction does, sign and submit it, and say what is happening at each step. */
 function useAction() {
   const { bump } = useApp();
   const [step, setStep] = useState<Step>({ phase: "idle" });
-  const run = useCallback(
-    async (build: () => Promise<BuiltTx>) => {
+  const held = useRef<BuiltTx | null>(null);
+
+  const send = useCallback(
+    async (built: BuiltTx) => {
       try {
-        setStep({ phase: "building" });
-        const built = await build();
         setStep({ phase: "signing" });
         await built.sign();
         await built.submit();
@@ -40,15 +44,76 @@ function useAction() {
     },
     [bump],
   );
-  return { step, run };
+
+  const run = useCallback(
+    async (build: () => Promise<BuiltTx>, preview?: Preview) => {
+      try {
+        setStep({ phase: "building" });
+        const built = await build();
+        if (!preview) return await send(built);
+        held.current = built;
+        setStep({ phase: "review", review: { ...preview, fee: feeOfBuilt(built) } });
+      } catch (e) {
+        setStep({ phase: "error", error: e instanceof Error ? e.message : String(e) });
+      }
+    },
+    [send],
+  );
+  const confirm = useCallback(() => {
+    const b = held.current;
+    held.current = null;
+    if (b) void send(b);
+  }, [send]);
+  const cancel = useCallback(() => {
+    held.current = null;
+    setStep({ phase: "idle" });
+  }, []);
+  return { step, run, confirm, cancel };
 }
 
-function StepNote({ step }: { step: Step }) {
+function StepNote({ step, confirm, cancel }: { step: Step; confirm?: () => void; cancel?: () => void }) {
   if (step.phase === "idle") return null;
+  if (step.phase === "review" && step.review) {
+    const r = step.review;
+    return (
+      <section className="card review" aria-label="Review before signing">
+        <h3>{r.title}</h3>
+        <div className="review-cols">
+          <div>
+            <h4>Leaves your wallet</h4>
+            <ul>
+              {r.leaves.map((l) => (
+                <li key={l}>{l}</li>
+              ))}
+              <li>Network fee {ada(r.fee)} ADA</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Arrives</h4>
+            <ul>
+              {r.arrives.map((l) => (
+                <li key={l}>{l}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <p className="quiet">Checked on chain by: {r.rule}. Both scripts already ran against this exact transaction on your machine.</p>
+        <div className="row">
+          <button className="btn primary" onClick={confirm}>
+            Confirm and sign
+          </button>
+          <button className="btn" onClick={cancel}>
+            Not now
+          </button>
+        </div>
+      </section>
+    );
+  }
   const text: Record<Step["phase"], string> = {
     idle: "",
     building: "Building the transaction and running both scripts locally.",
-    signing: "Signing with your burner wallet.",
+    review: "",
+    signing: "Signing with your wallet.",
     submitted: "Submitted. Waiting for the next block.",
     done: "Confirmed on preprod.",
     error: step.error ?? "Failed.",
@@ -77,11 +142,36 @@ type Row = { listed: ListedDeed; lock: DeedLock | undefined };
 
 function schedule(lock: DeedLock, now: number) {
   const d = lock.datum;
-  const total = d.vesting.find((v) => v.policyId === "")?.total ?? 0n;
+  const asset = assetOf(lock);
+  const total = d.vesting[0]!.total;
   const span = BigInt(Math.max(1, d.endTime - d.startTime));
   const done = BigInt(Math.min(Math.max(now - d.startTime, 0), d.endTime - d.startTime));
   const vested = (total * done) / span;
-  return { total, vested, left: total - vested, pct: Number((done * 100n) / span) };
+  return { asset, total, vested, left: total - vested, pct: Number((done * 100n) / span), plan: { total, start: d.startTime, end: d.endTime } };
+}
+
+const day = (ms: number) => new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+const titleOf = (lock: DeedLock) => `${qty(lock.datum.vesting[0]!.total, assetOf(lock))}, vesting to ${day(lock.datum.endTime)}`;
+
+function Amt({ v, a }: { v: bigint | number; a: Asset }) {
+  return <span className="mono">{qty(v, a)}</span>;
+}
+
+function CopyName({ name }: { name: string }) {
+  const [done, setDone] = useState(false);
+  return (
+    <button
+      className="copy mono"
+      title="Copy the deed name"
+      onClick={() => {
+        void navigator.clipboard?.writeText(name);
+        setDone(true);
+        setTimeout(() => setDone(false), 1500);
+      }}
+    >
+      {short(name, 12)} <span>{done ? "copied" : "copy"}</span>
+    </button>
+  );
 }
 
 function Bar({ pct }: { pct: number }) {
@@ -104,6 +194,9 @@ export function Landing() {
           <h1>
             A vesting lock you can <em>sell</em>.
           </h1>
+          <p className="story">
+            Tomás is paid in tokens that vest for a year. His rent is due Friday. Usance lets him sell the claim today, and the buyer keeps receiving it on the same schedule.
+          </p>
           <p className="lede">
             Today a vesting lock pays one named person, and only that person. Usance wraps the lock in a deed. Whoever holds the deed claims what has vested. Sell the deed and the buyer takes over the claim, on chain, with no one's permission.
           </p>
@@ -221,36 +314,35 @@ export function Board() {
 
 function DeedCard({ listed, lock, now, canBuy }: { listed: ListedDeed; lock?: DeedLock; now: number; canBuy: boolean }) {
   const s = lock ? schedule(lock, now) : null;
+  const demo = useDemo();
+  const disc = s ? discount(listed.listing.price, s.total, s.asset, demo) : null;
   return (
     <article className="card deed">
       <header>
-        <a className="mono" href={`#/deed/${listed.listing.deed}`}>
-          {short(listed.listing.deed, 8)}
+        <a className="deed-title" href={`#/deed/${listed.listing.deed}`}>
+          {lock ? titleOf(lock) : short(listed.listing.deed, 8)}
         </a>
-        <strong className="price">
-          <Money v={listed.listing.price} />
-        </strong>
       </header>
+      <p className="ask">
+        <Money v={listed.listing.price} />
+        {disc && <span className="chip">{disc.pct}% below reference</span>}
+      </p>
       {lock && s ? (
         <>
           <Bar pct={s.pct} />
           <dl>
             <div>
-              <dt>Locked in total</dt>
-              <dd>
-                <Money v={s.total} />
-              </dd>
-            </div>
-            <div>
               <dt>Still to vest</dt>
               <dd>
-                <Money v={s.left} />
+                <Amt v={s.left} a={s.asset} />
               </dd>
             </div>
-            <div>
-              <dt>Vesting ends</dt>
-              <dd>{when(lock.datum.endTime)}</dd>
-            </div>
+            {disc && (
+              <div>
+                <dt>Price per token</dt>
+                <dd className="mono">{disc.perToken.toFixed(6)} ADA</dd>
+              </div>
+            )}
             <div className="risk">
               <dt>Locker may recover after</dt>
               <dd>
@@ -262,9 +354,12 @@ function DeedCard({ listed, lock, now, canBuy }: { listed: ListedDeed; lock?: De
       ) : (
         <p className="quiet">The lock behind this deed has been fully claimed or recovered.</p>
       )}
-      <a className="btn" href={`#/deed/${listed.listing.deed}`}>
-        {canBuy ? "Review and buy" : "View"}
-      </a>
+      <div className="card-foot">
+        <span className="mono quiet">{short(listed.listing.deed, 6)}</span>
+        <a className="btn" href={`#/deed/${listed.listing.deed}`}>
+          {canBuy ? "Review and buy" : "View"}
+        </a>
+      </div>
     </article>
   );
 }
@@ -273,13 +368,15 @@ function DeedCard({ listed, lock, now, canBuy }: { listed: ListedDeed; lock?: De
 
 export function DeedPage({ name }: { name: string }) {
   const { reader, session, tick } = useApp();
-  const { step, run } = useAction();
+  const { step, run, confirm, cancel } = useAction();
+  const demo = useDemo();
   const [lock, setLock] = useState<DeedLock | undefined | null>(null);
   const [listed, setListed] = useState<ListedDeed | undefined>();
   const [mine, setMine] = useState(false);
   const [now, setNow] = useState(Date.now());
   const [price, setPrice] = useState("25");
   const [feeBps, setFeeBps] = useState(0);
+  const clock = useChainClock(now);
 
   useEffect(() => {
     if (!reader) return;
@@ -302,33 +399,41 @@ export function DeedPage({ name }: { name: string }) {
   if (lock === null) return <Loading />;
   const s = lock ? schedule(lock, now) : null;
   const sellerGets = listed ? listed.listing.price - feeOf(listed.listing.price, feeBps) : 0n;
+  const disc = s && listed ? discount(listed.listing.price, s.total, s.asset, demo) : null;
+  const fee = listed ? listed.listing.price - sellerGets : 0n;
+  const floor = 1_250_000n;
+  const feePaid = fee > floor ? fee : floor;
 
   return (
     <>
       <p className="crumb">
         <a href="#/board">Board</a>
       </p>
-      <h1 className="page mono small">{name}</h1>
+      <h1 className="page">{lock ? titleOf(lock) : "Deed"}</h1>
+      <p>
+        <CopyName name={name} />
+      </p>
       {lock && s ? (
         <section className="card">
-          <Bar pct={s.pct} />
+          <StreamCounter plan={s.plan} asset={s.asset} now={clock} />
+          <VestChart plan={s.plan} recovery={lock.datum.recoveryTime} asset={s.asset} now={clock} />
           <dl className="wide">
             <div>
               <dt>Locked in total</dt>
               <dd>
-                <Money v={s.total} />
+                <Amt v={s.total} a={s.asset} />
               </dd>
             </div>
             <div>
               <dt>Vested so far</dt>
               <dd>
-                <Money v={s.vested} />
+                <Amt v={s.vested} a={s.asset} />
               </dd>
             </div>
             <div>
-              <dt>Still to vest</dt>
+              <dt>Still locked</dt>
               <dd>
-                <Money v={s.left} />
+                <Amt v={s.left} a={s.asset} />
               </dd>
             </div>
             <div>
@@ -355,15 +460,33 @@ export function DeedPage({ name }: { name: string }) {
         <p className="quiet">This deed has no lock left. It was fully claimed or recovered.</p>
       )}
 
-      {listed && (
+      {listed && s && (
         <section className="card">
-          <h2>Listed for <Money v={listed.listing.price} /></h2>
+          <h2>
+            Listed for <Money v={listed.listing.price} />
+          </h2>
+          {disc && (
+            <p className="lede small">
+              That is {disc.perToken.toFixed(6)} ADA per {s.asset.symbol}, {disc.pct} percent below a reference price of {disc.face} ADA (the reference price for this demo, not a market quote).
+            </p>
+          )}
           <p>
-            The seller receives <Money v={sellerGets} /> and the fee address <Money v={listed.listing.price - sellerGets} /> ({feeBps / 100} percent), rounded up to the smallest payment the ledger allows. Both payments are tagged with this listing, so one payment cannot settle two sales.
+            The seller receives <Money v={sellerGets} /> and the fee address <Money v={fee} /> ({feeBps / 100} percent), rounded up to the smallest payment the ledger allows. Both payments are tagged with this listing, so one payment cannot settle two sales.
           </p>
           {session ? (
             <div className="row">
-              <button className="btn primary" disabled={step.phase !== "idle" && step.phase !== "error" && step.phase !== "done"} onClick={() => run(() => session.usance.buy(listed))}>
+              <button
+                className="btn primary"
+                disabled={step.phase === "building" || step.phase === "signing" || step.phase === "submitted"}
+                onClick={() =>
+                  run(() => session.usance.buy(listed), {
+                    title: `Buy ${titleOf(lock!)}`,
+                    leaves: [`${ada(listed.listing.price - fee + (feePaid > fee ? feePaid - fee : 0n))} ADA to the seller`, `${ada(feePaid)} ADA Usance fee (${feeBps / 100} percent, rounded up to the ledger minimum)`],
+                    arrives: [`The deed, which releases ${qty(s.total, s.asset)} on its schedule`, `${qty(s.vested, s.asset)} is already claimable`],
+                    rule: "the market (M4 seller paid, M5 fee paid, tagged outputs) and the deed (no claim in the same transaction)",
+                  })
+                }
+              >
                 Buy this deed
               </button>
               {session.keyHash === listed.listing.sellerKeyHash && (
@@ -384,7 +507,17 @@ export function DeedPage({ name }: { name: string }) {
         <section className="card">
           <h2>You hold this deed</h2>
           <div className="row">
-            <button className="btn primary" onClick={() => run(() => session.usance.claim(name))}>
+            <button
+              className="btn primary"
+              onClick={() =>
+                run(() => session.usance.claim(name), {
+                  title: "Claim what has vested",
+                  leaves: ["The deed stays in your wallet"],
+                  arrives: [`${qty(s.vested, s.asset)} vested to now (the exact amount is fixed by the library's linear curve at signing time)`],
+                  rule: "the deed (A1, this deed and this lock) and the library's linear vesting",
+                })
+              }
+            >
               Claim what has vested
             </button>
           </div>
@@ -396,9 +529,12 @@ export function DeedPage({ name }: { name: string }) {
             <button
               className="btn"
               onClick={() =>
-                run(() =>
-                  session.usance.list(name, BigInt(Math.round(Number(price) * 1e6)), session.keyHash!, session.address),
-                )
+                run(() => session.usance.list(name, BigInt(Math.round(Number(price) * 1e6)), session.keyHash!, session.address), {
+                  title: `List for ${price} ADA`,
+                  leaves: ["The deed moves to the market address, where only a buyer or you can move it"],
+                  arrives: [`If a buyer pays ${price} ADA you receive it minus the fee`, "You can cancel any time, even while the protocol is paused"],
+                  rule: "the market (listing datum and your signature on cancel)",
+                })
               }
             >
               List for sale
@@ -406,7 +542,7 @@ export function DeedPage({ name }: { name: string }) {
           </div>
         </section>
       )}
-      <StepNote step={step} />
+      <StepNote step={step} confirm={confirm} cancel={cancel} />
     </>
   );
 }
@@ -415,7 +551,9 @@ export function DeedPage({ name }: { name: string }) {
 
 export function Issue() {
   const { session, tick } = useApp();
-  const { step, run } = useAction();
+  const { step, run, confirm, cancel } = useAction();
+  const demo = useDemo();
+  const [unit, setUnit] = useState<"ADA" | "TOKEN">("ADA");
   const [amount, setAmount] = useState("20");
   const [minutes, setMinutes] = useState("15");
   const [balance, setBalance] = useState<bigint | null>(null);
@@ -441,6 +579,31 @@ export function Issue() {
     );
   }
   const minutesN = Math.max(5, Number(minutes) || 15);
+  const go = (mins: number) => {
+    const isTok = unit === "TOKEN" && demo;
+    const sym = isTok ? demo!.tokenName : "ADA";
+    const total = BigInt(Math.round(Number(amount) * (isTok ? 1 : 1e6)));
+    const nameHex = isTok ? Array.from(new TextEncoder().encode(demo!.tokenName), (c) => c.toString(16).padStart(2, "0")).join("") : "";
+    run(
+      async () => {
+        const now = await chainTime(session.usance.provider);
+        const { built } = await session.usance.issue({
+          vesting: [{ policyId: isTok ? demo!.tokenPolicy : "", assetName: nameHex, total }],
+          startTime: now,
+          endTime: now + mins * 60_000,
+          lockerKeyHash: session.keyHash!,
+          ttlMs: 300_000,
+        });
+        return built;
+      },
+      {
+        title: `Issue a deed for ${amount} ${sym}`,
+        leaves: [`${amount} ${sym} into the vesting lock, plus about 2 to 3 ADA that stays with the lock`],
+        arrives: [`One deed in your wallet that releases ${amount} ${sym} over ${mins} minutes`],
+        rule: "the deed (I1 to I9: one seed, one deed, bound to this lock)",
+      },
+    );
+  };
   return (
     <>
       <h1 className="page">Issue a deed</h1>
@@ -448,8 +611,17 @@ export function Issue() {
         Lock ADA on a straight-line schedule and get one deed that releases it. You can hold it, give it away or list it. You keep the library's right to recover the unvested part after the recovery date, which is set well after the end.
       </p>
       <section className="card form">
+        {demo && (
+          <label>
+            Asset to vest
+            <select value={unit} onChange={(e) => setUnit(e.target.value as "ADA" | "TOKEN")}>
+              <option value="ADA">ADA</option>
+              <option value="TOKEN">{demo.tokenName} (demo token, needs a balance)</option>
+            </select>
+          </label>
+        )}
         <label>
-          ADA to vest
+          {unit === "ADA" ? "ADA" : demo?.tokenName} to vest
           <input value={amount} onChange={(e) => setAmount(e.target.value)} inputMode="decimal" />
         </label>
         <label>
@@ -459,26 +631,16 @@ export function Issue() {
         <p className="quiet">
           Your wallet holds {balance === null ? "…" : ada(balance)} ADA. Short schedules are fine on a testnet: a claim can follow minutes after the start.
         </p>
-        <button
-          className="btn primary"
-          onClick={() =>
-            run(async () => {
-              const now = await chainTime(session.usance.provider);
-              const { built } = await session.usance.issue({
-                vesting: [{ policyId: "", assetName: "", total: BigInt(Math.round(Number(amount) * 1e6)) }],
-                startTime: now,
-                endTime: now + minutesN * 60_000,
-                lockerKeyHash: session.keyHash!,
-                ttlMs: 300_000,
-              });
-              return built;
-            })
-          }
-        >
-          Issue the deed
-        </button>
+        <div className="row">
+          <button className="btn primary" onClick={() => go(minutesN)}>
+            Issue the deed
+          </button>
+          <button className="btn" onClick={() => { setMinutes("10"); go(10); }}>
+            Quick deed (10 minutes)
+          </button>
+        </div>
       </section>
-      <StepNote step={step} />
+      <StepNote step={step} confirm={confirm} cancel={cancel} />
     </>
   );
 }
@@ -529,15 +691,15 @@ export function Mine() {
             return (
               <article className="card deed" key={r.name}>
                 <header>
-                  <a className="mono" href={`#/deed/${r.name}`}>
-                    {short(r.name, 8)}
+                  <a className="deed-title" href={`#/deed/${r.name}`}>
+                    {r.lock ? titleOf(r.lock) : short(r.name, 8)}
                   </a>
                 </header>
                 {s ? (
                   <>
                     <Bar pct={s.pct} />
                     <p>
-                      <Money v={s.vested} /> vested of <Money v={s.total} />
+                      <Amt v={s.vested} a={s.asset} /> vested of <Amt v={s.total} a={s.asset} />
                     </p>
                   </>
                 ) : (
