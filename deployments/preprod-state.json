@@ -217,6 +217,15 @@
       "reason": "Spend[0] failed: Error evaluated script: b9c4d818e5d80e744c0dfa4c055393da292a5a55ff8624839b6713a5 spent budget: { mem: 196897, steps: 77871645 }",
       "tx": "38406ed4548c935e7a19dc90408a2df69d92b44e9ce0d272fb8da599cd06dae2",
       "at": "2026-12-12T17:18:01.473Z"
+    },
+    {
+      "id": "buy-with-deed-claim",
+      "rule": "M7",
+      "goal": "Buy a deed and withdraw from the deed script in the same transaction",
+      "refusedBy": "scripts",
+      "reason": "Spend[1] failed: Error evaluated script: b9c4d818e5d80e744c0dfa4c055393da292a5a55ff8624839b6713a5 spent budget: { mem: 167058, steps: 60304274 }",
+      "tx": "279ba05311c3605e163da5c78b2e71bdcfe0ad4b85c4083031791bc3c2ae25cd",
+      "at": "2026-12-12T17:19:11.010Z"
     }
   ]
 }
