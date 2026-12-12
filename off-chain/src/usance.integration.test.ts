@@ -255,8 +255,8 @@ const ADA = 1_000_000n;
     // the collateral. This is how the preprod proof run puts its refusals on chain.
     const retry = await tryAttack(evil, refusal, ATTACKS[0]!, await gatherContext(evil, d4.name));
     expect(retry.refused).toBe(true);
-    const signedTx = (await retry.built!.sign()) as unknown;
-    const cbor = typeof signedTx === "string" ? signedTx : (retry.built as unknown as { tx: string }).tx;
+    const signedTx = await retry.built!.sign();
+    const cbor = signedTx.tx;
     const failedTx = await provider.submitTx(markInvalid(cbor));
     expect(failedTx).toMatch(/^[0-9a-f]{64}$/);
   }, 1_500_000);

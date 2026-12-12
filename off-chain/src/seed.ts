@@ -152,8 +152,7 @@ export async function seedPreprod(): Promise<void> {
       continue;
     }
     row.reason = r.reason.split("\n").slice(-3).join(" ").slice(0, 300);
-    const signed = (await r.built.sign()) as unknown;
-    const cbor = typeof signed === "string" ? signed : (r.built as unknown as { tx: string }).tx;
+    const cbor = (await r.built.sign()).tx;
     try {
       const hash = await B.provider.submitTx(markInvalid(cbor));
       row.tx = hash;
