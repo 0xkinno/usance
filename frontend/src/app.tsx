@@ -4,6 +4,7 @@ import { AppProvider, useApp } from "./state";
 import { Board, DeedPage, How, Issue, Landing, Mine, Proof, Start } from "./pages";
 import { short } from "./chain";
 import { Logo } from "./hero";
+import { WalletMenu } from "./walletui";
 
 function useRoute(): string[] {
   const read = () => location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
@@ -17,7 +18,6 @@ function useRoute(): string[] {
 }
 
 function Nav({ here }: { here: string }) {
-  const { session } = useApp();
   const link = (to: string, label: string) => (
     <a href={`#/${to}`} aria-current={here === to ? "page" : undefined}>
       {label}
@@ -36,9 +36,7 @@ function Nav({ here }: { here: string }) {
         {link("proof", "Proof")}
         {link("how", "How it works")}
       </nav>
-      <a className="wallet" href="#/start">
-        {session ? <span className="mono">{short(session.address, 6)}</span> : "Get started"}
-      </a>
+      <WalletMenu />
     </div></header>
   );
 }

@@ -2,6 +2,7 @@ import {
   chainTime,
   deserializeAddress,
   BlockfrostProvider,
+  BrowserWallet,
   KoiosProvider,
   MeshWallet,
   Usance,
@@ -114,7 +115,10 @@ export async function openWallet(words: string[]) {
 
 export type Session = {
   usance: Usance;
-  wallet: MeshWallet;
+  /** "burner" is the throwaway key in this browser; "cip30" is a wallet extension. */
+  kind: "burner" | "cip30";
+  label: string;
+  wallet: Usance["wallet"];
   address: string;
   keyHash: string;
   deployment: Deployment;
@@ -126,7 +130,32 @@ export async function openSession(deployment: Deployment, words: string[]): Prom
   const address = await wallet.getChangeAddress();
   const usance = new Usance({ provider: p, network: "preprod", wallet, deployment });
   const keyHash = deserializeAddress(address).pubKeyHash;
-  return { usance, wallet, address, keyHash, deployment };
+  return { usance, kind: "burner", label: "Test wallet in this browser", wallet, address, keyHash, deployment };
+}
+
+export type InstalledWallet = { id: string; name: string; icon: string };
+
+/** CIP-30 wallets the browser has injected under window.cardano. */
+export function installedWallets(): InstalledWallet[] {
+  try {
+    return BrowserWallet.getInstalledWallets().map((w) => ({ id: w.id, name: w.name, icon: w.icon }));
+  } catch {
+    return [];
+  }
+}
+
+export class WrongNetwork extends Error {}
+
+/** Connect a CIP-30 wallet. Refuses anything that is not preprod before any transaction is built. */
+export async function openBrowserSession(deployment: Deployment, id: string, label: string): Promise<Session> {
+  const wallet = await BrowserWallet.enable(id);
+  if ((await wallet.getNetworkId()) !== 0) {
+    throw new WrongNetwork("Switch your wallet to Preprod. This wallet is on a different network.");
+  }
+  const address = await wallet.getChangeAddress();
+  const usance = new Usance({ provider: getProvider(), network: "preprod", wallet, deployment });
+  const keyHash = deserializeAddress(address).pubKeyHash;
+  return { usance, kind: "cip30", label, wallet, address, keyHash, deployment };
 }
 
 /** A read-only Usance for visitors with no wallet: a fresh throwaway key, never funded. */

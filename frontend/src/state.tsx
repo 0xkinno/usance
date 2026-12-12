@@ -6,7 +6,10 @@ import {
   forgetBurner,
   initProvider,
   loadDeployment,
+  openBrowserSession,
   openSession,
+  installedWallets,
+  type InstalledWallet,
   readStatus,
   type Status,
   readOnly,
@@ -26,6 +29,12 @@ type AppState = {
   status: Status | null;
   createBurner: () => Promise<void>;
   dropBurner: () => void;
+  /** CIP-30 wallets found in this browser. */
+  wallets: InstalledWallet[];
+  connectWallet: (id: string) => Promise<void>;
+  /** Forget the connected wallet (a burner stays in storage until it is dropped). */
+  disconnect: () => void;
+  walletError: string | null;
   /** Bumped after every confirmed transaction so pages refetch. */
   tick: number;
   bump: () => void;
@@ -47,6 +56,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [error, setError] = useState<string | null>(null);
   const [tick, setTick] = useState(0);
   const [status, setStatus] = useState<Status | null>(null);
+  const [wallets, setWallets] = useState<InstalledWallet[]>([]);
+  const [walletError, setWalletError] = useState<string | null>(null);
 
   useEffect(() => {
     (async () => {
@@ -56,8 +67,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setDeployment(d);
         if (d) {
           setReader(await readOnly(d));
+          setWallets(installedWallets());
+          const chosen = localStorage.getItem("usance.wallet");
+          const found = chosen ? installedWallets().find((w) => w.id === chosen) : undefined;
+          if (found) {
+            try {
+              setSession(await openBrowserSession(d, found.id, found.name));
+            } catch {
+              localStorage.removeItem("usance.wallet");
+            }
+          }
           const words = burnerWords(false);
-          if (words) setSession(await openSession(d, words));
+          if (words && !found) setSession(await openSession(d, words));
         }
       } catch (e) {
         setError(e instanceof Error ? e.message : String(e));
@@ -78,6 +99,27 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setSession(await openSession(deployment, words));
   }, [deployment]);
 
+  const connectWallet = useCallback(
+    async (id: string) => {
+      if (!deployment) return;
+      setWalletError(null);
+      try {
+        const w = installedWallets().find((x) => x.id === id);
+        setSession(await openBrowserSession(deployment, id, w?.name ?? id));
+        localStorage.setItem("usance.wallet", id);
+      } catch (e) {
+        setWalletError(e instanceof Error ? e.message : "The wallet did not connect.");
+      }
+    },
+    [deployment],
+  );
+
+  const disconnect = useCallback(() => {
+    localStorage.removeItem("usance.wallet");
+    setWalletError(null);
+    setSession(null);
+  }, []);
+
   const dropBurner = useCallback(() => {
     forgetBurner();
     setSession(null);
@@ -93,10 +135,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
       status,
       createBurner,
       dropBurner,
+      wallets,
+      connectWallet,
+      disconnect,
+      walletError,
       tick,
       bump: () => setTick((t) => t + 1),
     }),
-    [loading, deployment, reader, session, error, status, createBurner, dropBurner, tick],
+    [loading, deployment, reader, session, error, status, createBurner, dropBurner, wallets, connectWallet, disconnect, walletError, tick],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
