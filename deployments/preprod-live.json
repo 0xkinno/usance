@@ -26,7 +26,43 @@
       "endTime": 1797789600000,
       "recoveryTime": 1798394400000,
       "price": "30000000",
-      "issueTx": "175c2bfdc0d3d2f7c93f71a98a2e54ad35b5014e3ca631c26c4ec0f23d0351dd"
+      "issueTx": "175c2bfdc0d3d2f7c93f71a98a2e54ad35b5014e3ca631c26c4ec0f23d0351dd",
+      "listTx": "0a815f8066c967e4c5bd87411a195091684e8fa4438b735e4152bef461b2160e"
+    },
+    {
+      "name": "32d6030e08fefc9e4976bd4929b8252c0b68f41dac9c77a56451b79e",
+      "label": "250000 tWAGE to 31 Dec",
+      "asset": "3aaeae504980ca1309b4038d76eb9fe7f8b1b224be4641024ec2c5aa.7457414745",
+      "total": "250000",
+      "startTime": 1797110191000,
+      "endTime": 1798740000000,
+      "recoveryTime": 1799344800000,
+      "price": "150000000",
+      "issueTx": "327f67ec70f87dd98b2a95bff802787e6f697327f058fe10fd3d66c68df5e251",
+      "listTx": "a134068fb5aeab3cead3899bccb92c41f844ac8ead448989a945f83d846db9fb"
+    },
+    {
+      "name": "ef5c08a2a56100a686f69531b7109776b4ecd61fdec53a3ffee53ccb",
+      "label": "500000 tWAGE over 30 days",
+      "asset": "3aaeae504980ca1309b4038d76eb9fe7f8b1b224be4641024ec2c5aa.7457414745",
+      "total": "500000",
+      "startTime": 1797110191000,
+      "endTime": 1799702191000,
+      "recoveryTime": 1800306991000,
+      "price": null,
+      "issueTx": "e486840719d68edec2499964a9ceec4379597587b679f5fe2979e0effdff722f"
+    },
+    {
+      "name": "70a6262e3ebbdf121aef793844fdd0b77f7ca01df40c1caeb442b693",
+      "label": "100 ADA to 20 Dec",
+      "asset": "lovelace",
+      "total": "100000000",
+      "startTime": 1797110191000,
+      "endTime": 1797789600000,
+      "recoveryTime": 1798394400000,
+      "price": "85000000",
+      "issueTx": "3ce51bb6976aa0f015173323cc72aa3c35cab7f21ad2c92cce1a251cab7dbaec",
+      "listTx": "cad391d33c2b5053695617e310b52b746bce40fdde76faee89eeeac95ecfeb7a"
     }
   ],
   "tokenPolicy": "3aaeae504980ca1309b4038d76eb9fe7f8b1b224be4641024ec2c5aa",
