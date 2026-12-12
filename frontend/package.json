@@ -11,6 +11,7 @@
     "test": "echo \"frontend is covered by the Playwright suite in e2e/\""
   },
   "dependencies": {
+    "@meshsdk/core": "2.0.1",
     "buffer": "^6.0.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
