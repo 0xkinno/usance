@@ -1,4 +1,4 @@
-import { measure } from "../relay/relay";
+import { measure } from "../relay/relay.js";
 
 type Req = { headers: Record<string, string | undefined> };
 type Res = { status: (c: number) => Res; setHeader: (k: string, v: string) => void; json: (b: unknown) => void };
