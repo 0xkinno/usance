@@ -1,0 +1,89 @@
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import type { Usance } from "usance-lib";
+
+import {
+  burnerWords,
+  forgetBurner,
+  loadDeployment,
+  openSession,
+  readOnly,
+  type Deployment,
+  type Session,
+} from "./chain";
+
+type AppState = {
+  loading: boolean;
+  deployment: Deployment | null;
+  /** Read-only access to the chain, always present once a deployment is loaded. */
+  reader: Usance | null;
+  /** The burner wallet session, if the visitor has made one. */
+  session: Session | null;
+  error: string | null;
+  createBurner: () => Promise<void>;
+  dropBurner: () => void;
+  /** Bumped after every confirmed transaction so pages refetch. */
+  tick: number;
+  bump: () => void;
+};
+
+const Ctx = createContext<AppState | null>(null);
+
+export function useApp(): AppState {
+  const v = useContext(Ctx);
+  if (!v) throw new Error("useApp outside provider");
+  return v;
+}
+
+export function AppProvider({ children }: { children: ReactNode }) {
+  const [loading, setLoading] = useState(true);
+  const [deployment, setDeployment] = useState<Deployment | null>(null);
+  const [reader, setReader] = useState<Usance | null>(null);
+  const [session, setSession] = useState<Session | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [tick, setTick] = useState(0);
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const d = await loadDeployment();
+        setDeployment(d);
+        if (d) {
+          setReader(await readOnly(d));
+          const words = burnerWords(false);
+          if (words) setSession(await openSession(d, words));
+        }
+      } catch (e) {
+        setError(e instanceof Error ? e.message : String(e));
+      } finally {
+        setLoading(false);
+      }
+    })();
+  }, []);
+
+  const createBurner = useCallback(async () => {
+    if (!deployment) return;
+    const words = burnerWords(true)!;
+    setSession(await openSession(deployment, words));
+  }, [deployment]);
+
+  const dropBurner = useCallback(() => {
+    forgetBurner();
+    setSession(null);
+  }, []);
+
+  const value = useMemo<AppState>(
+    () => ({
+      loading,
+      deployment,
+      reader,
+      session,
+      error,
+      createBurner,
+      dropBurner,
+      tick,
+      bump: () => setTick((t) => t + 1),
+    }),
+    [loading, deployment, reader, session, error, createBurner, dropBurner, tick],
+  );
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}

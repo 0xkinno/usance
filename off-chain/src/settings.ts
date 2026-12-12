@@ -53,7 +53,10 @@ export const PROPOSE_TTL_MS = 180_000;
  * local clock can while the next block is pending.
  */
 export async function chainTime(fetcher: IFetcher): Promise<number> {
-  const block = await fetcher.get("blocks/latest");
+  // Mesh's Koios and Blockfrost providers both expose the latest block; Yaci serves it
+  // through `get`. Every one reports the block time in seconds.
+  const f = fetcher as IFetcher & { fetchLatestBlock?: () => Promise<{ time: number }> };
+  const block = f.fetchLatestBlock ? await f.fetchLatestBlock() : await fetcher.get("blocks/latest");
   return Number(block.time) * 1000;
 }
 

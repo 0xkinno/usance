@@ -43,3 +43,5 @@ devnet/yaci-cli.history
 test-results/
 playwright-report/
 on-chain/plutus.json
+frontend/public/data/
+frontend/dist/

@@ -3,6 +3,8 @@ import {
   toMeshUtxo,
   TxBuilder,
   type BuiltTx,
+  type IEvaluator,
+  type PartEntry,
   type NetworkInput,
   type TxWallet,
   type UTxO,
@@ -55,6 +57,8 @@ export type UsanceInput = {
   wallet: TxWallet;
   deployment: SettingsDeployment;
   blueprint?: Blueprint | null;
+  /** Replace the builder's evaluator (the attack suite passes a refusal-recording one). */
+  evaluator?: IEvaluator | null;
 };
 
 /**
@@ -75,13 +79,22 @@ export class Usance {
     this.wallet = input.wallet;
     this.network = input.network;
     this.networkId = networkConfig(input.network).networkId;
-    this.builder = new TxBuilder({ network: input.network, provider: input.provider });
+    this.builder = new TxBuilder({
+      network: input.network,
+      provider: input.provider,
+      ...(input.evaluator !== undefined && { evaluator: input.evaluator }),
+    });
     const settings = settingsRefFor(input.deployment, this.networkId);
     this.scripts = usanceScripts(
       usanceCode(input.blueprint === undefined ? bundledBlueprint : input.blueprint),
       settings,
       this.networkId,
     );
+  }
+
+  /** Build arbitrary parts with this actor as the payer. */
+  async buildParts(parts: PartEntry[]): Promise<BuiltTx> {
+    return this.builder.build(parts, { payer: this.wallet });
   }
 
   // ------------------------------------------------------------ reads
@@ -115,6 +128,13 @@ export class Usance {
       }
     }
     return out;
+  }
+
+  /** A plain-ADA wallet UTxO (no tokens), or undefined. */
+  async plainUtxo(): Promise<UTxO | undefined> {
+    const { utxos } = await this.builder.readPayer(this.wallet);
+    const plain = utxos.find((u) => Object.keys(u.value).length === 1);
+    return plain ? toMeshUtxo(plain) : undefined;
   }
 
   /** Names of deeds held in the actor's wallet. */

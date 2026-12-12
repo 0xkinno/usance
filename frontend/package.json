@@ -1,0 +1,26 @@
+{
+  "name": "usance-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prebuild": "node scripts/prepare.mjs",
+    "build": "tsc --noEmit && vite build",
+    "dev": "node scripts/prepare.mjs && vite",
+    "preview": "vite preview",
+    "test": "echo \"frontend is covered by the Playwright suite in e2e/\""
+  },
+  "dependencies": {
+    "buffer": "^6.0.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.0",
+    "vite": "^5.4.11",
+    "vite-plugin-node-polyfills": "^0.28.0"
+  }
+}

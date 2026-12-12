@@ -4,7 +4,10 @@ import { config as loadDotenv } from "dotenv";
 import { deserializeAddress, MeshWallet, YaciProvider, type BuiltTx } from "@meshsdk/core";
 import { describe, expect, it } from "vitest";
 
+import { ATTACKS } from "./attacks.js";
+import { RefusalEvaluator } from "./attempt.js";
 import { MIN_TAGGED_LOVELACE } from "./deeds.js";
+import { gatherContext, tryAttack } from "./scenario.js";
 import { hasBundledBlueprint } from "./blueprint.js";
 import { Usance } from "./client.js";
 import { explainSubmitErrors, resolveNetwork, waitForTx, waitUntil } from "./node.js";
@@ -222,7 +225,32 @@ const ADA = 1_000_000n;
 
     await send(await b.retire(d2.name), bob.address);
     expect((await b.myDeeds()).map((d) => d.name)).not.toContain(d2.name);
-  }, 900_000);
+
+    // ---- The attack suite. Two fresh listings by Alice; Bob attacks.
+    const d4 = await issue(15n);
+    const d5 = await issue(15n);
+    for (const d of [d4, d5]) {
+      await send(await a.list(d.name, 25n * ADA, sellerKey, alice.address), alice.address);
+    }
+    await poll(() => a.listings(), (l) => l.length === 2);
+    const refusal = new RefusalEvaluator(provider);
+    const evil = new Usance({
+      provider,
+      network,
+      wallet: bob.wallet,
+      deployment: launch.deployment,
+      evaluator: refusal,
+    });
+    const ctx = await gatherContext(evil, d4.name);
+    for (const attack of ATTACKS) {
+      const r = await tryAttack(evil, refusal, attack, ctx);
+      expect(r.buildError, `${attack.id} failed to build`).toBeUndefined();
+      expect(r.refused, `${attack.id} (${attack.rule}) must be refused by the scripts`).toBe(true);
+      // The node refuses it too when it is sent as a valid transaction.
+      await r.built!.sign();
+      await expect(r.built!.submit(), `${attack.id} must be rejected by the node`).rejects.toThrow();
+    }
+  }, 1_500_000);
 });
 
 async function balanceOf(provider: YaciProvider, address: string): Promise<bigint> {
