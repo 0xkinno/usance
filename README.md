@@ -14,6 +14,8 @@ Usance turns a Contracts Library vesting lock into a deed. The holder of the dee
 | Spec | [spec/usance.md](spec/usance.md) |
 | Risk notes | [RISK.md](RISK.md) |
 | Findings | [FINDINGS.md](FINDINGS.md) |
+| Pitch | [pitch/usance-pitch.pdf](pitch/usance-pitch.pdf) |
+| Judge guide | [JUDGE.md](JUDGE.md) |
 | Team | Kinnoski ([0xkinno](https://github.com/0xkinno)), solo builder |
 
 ## Screens
