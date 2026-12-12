@@ -253,10 +253,10 @@ const ADA = 1_000_000n;
 
     // ---- The ledger records a refused transaction sent with is_valid cleared, and takes only
     // the collateral. This is how the preprod proof run puts its refusals on chain.
-    const again = await tryAttack(evil, refusal, ATTACKS[0]!, await gatherContext(evil, d4.name));
-    expect(again.refused).toBe(true);
-    const signedTx = (await again.built!.sign()) as unknown;
-    const cbor = typeof signedTx === "string" ? signedTx : (again.built as unknown as { tx: string }).tx;
+    const retry = await tryAttack(evil, refusal, ATTACKS[0]!, await gatherContext(evil, d4.name));
+    expect(retry.refused).toBe(true);
+    const signedTx = (await retry.built!.sign()) as unknown;
+    const cbor = typeof signedTx === "string" ? signedTx : (retry.built as unknown as { tx: string }).tx;
     const failedTx = await provider.submitTx(markInvalid(cbor));
     expect(failedTx).toMatch(/^[0-9a-f]{64}$/);
   }, 1_500_000);
