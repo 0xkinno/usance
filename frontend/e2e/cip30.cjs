@@ -8,7 +8,10 @@ const ok = (c, m) => { if (!c) { console.error("FAIL", m); process.exit(1); } co
 
 (async () => {
   const koios = new KoiosProvider("preprod");
-  const words = MeshWallet.brew();
+  const fs = require("node:fs");
+  const wf = process.env.WALLET_FILE;
+  const words = wf && fs.existsSync(wf) ? fs.readFileSync(wf, "utf8").split(" ") : MeshWallet.brew();
+  if (wf) fs.writeFileSync(wf, words.join(" "));
   const w = new MeshWallet({ networkId: 0, fetcher: koios, submitter: koios, key: { type: "mnemonic", words } });
   await w.init();
   const addr = await w.getChangeAddress();
@@ -62,12 +65,15 @@ const ok = (c, m) => { if (!c) { console.error("FAIL", m); process.exit(1); } co
   await p.screenshot({ path: process.env.OUT || "/tmp/cip30.png" });
 
   if (process.env.FUNDED) {
-    execSync(`cd ../off-chain && npx tsx src/cli.ts fund ${addr} 40`, { stdio: "inherit" });
-    await p.waitForTimeout(40000);
+    if (!process.env.SKIP_FUND) {
+      execSync(`cd ../off-chain && npx tsx src/cli.ts fund ${addr} 40`, { stdio: "inherit" });
+      await p.waitForTimeout(40000);
+    }
     await p.goto(BASE + "/#/issue");
     await p.getByRole("button", { name: /Quick deed/ }).click();
-    await p.getByText("Review before signing").waitFor({ timeout: 60000 });
-    await p.getByRole("button", { name: /Confirm|Sign/ }).first().click();
+    await p.waitForTimeout(15000);
+    await p.getByRole("button", { name: "Confirm and sign" }).waitFor({ timeout: 60000 });
+    await p.getByRole("button", { name: "Confirm and sign" }).click();
     await p.getByText(/Submitted|confirmed|Transaction/i).first().waitFor({ timeout: 120000 });
     console.log(await p.locator(".step, [role=status]").allTextContents());
     ok(true, "deed issued through a CIP-30 wallet");
