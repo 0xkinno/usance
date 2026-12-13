@@ -1,5 +1,12 @@
 {
   "rewrites": [
-    { "source": "/koios/:path*", "destination": "https://preprod.koios.rest/api/v1/:path*" }
+    {
+      "source": "/api/chain/:path*",
+      "destination": "/api/chain?path=:path*"
+    },
+    {
+      "source": "/koios/:path*",
+      "destination": "https://preprod.koios.rest/api/v1/:path*"
+    }
   ]
 }

@@ -1,4 +1,4 @@
-import { relay } from "../../relay/relay.js";
+import { relay } from "../relay/relay.js";
 
 type Req = { method?: string; query: Record<string, string | string[]>; body?: unknown; headers: Record<string, string | undefined> };
 type Res = { status: (c: number) => Res; setHeader: (k: string, v: string) => void; send: (b: unknown) => void };
