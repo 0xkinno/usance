@@ -20,12 +20,17 @@ Tomás is an illustrative example. The sources behind the problem are in [EVIDEN
 
 | | |
 |---|---|
+| Demo video (2:50) | https://youtu.be/AOd1vgFhnrY |
 | Live app, Cardano preprod, no extension needed | https://usance-green.vercel.app |
 | Team | Kinnoski ([0xkinno](https://github.com/0xkinno)), solo builder |
 | Specification | [spec/usance.md](spec/usance.md) |
 | Pitch with the profit case | [pitch/usance-pitch.pdf](pitch/usance-pitch.pdf) |
 | Ten minute path for judges | [JUDGE.md](JUDGE.md) |
 | Risks and findings | [RISK.md](RISK.md), [FINDINGS.md](FINDINGS.md) |
+
+## Demo video
+
+Watch the 2:50 demo: https://youtu.be/AOd1vgFhnrY
 
 ## See it
 

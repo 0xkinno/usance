@@ -28,7 +28,7 @@ const slides = [
   // 9 tools
   `${head(9, "TOOLS AND CRITERIA")}<h2>Built on ${it("the right tools.")}</h2><div class="tools">${["cardano-init|scaffold", "Contracts Library|Settings and vesting", "Aiken 1.1.24|validators", "MeshJS 2|transactions", "Yaci DevKit|local devnet", "Demeter|chain reads", "Vercel|live app"].map((x) => `<div class="card"><b>${x.split("|")[0]}</b><p>${x.split("|")[1]}</p></div>`).join("")}</div><div class="crit">${["Technical execution", "Innovation", "Completion", "Security", "Tools"].map((c) => `<span>${c}</span>`).join("")}</div>${foot}`,
   // 10 end
-  `<div class="cover end"><div class="ctext c"><div class="logo-big">${LOGO.replace('width="46" height="46"', 'width="150" height="150"')}</div><h1>Usance</h1><div class="sub">Sell your vesting ${it("without unlocking it.")}</div><div class="chips"><span>usance-green.vercel.app</span><span>github.com/0xkinno/usance</span></div><p class="tag">#CardanoHackathon  #AlwaysTrueHacks</p></div></div>`,
+  `<div class="cover end"><div class="ctext c"><div class="logo-big">${LOGO.replace('width="46" height="46"', 'width="150" height="150"')}</div><h1>Usance</h1><div class="sub">Sell your vesting ${it("without unlocking it.")}</div><div class="chips"><span>usance-green.vercel.app</span><span>github.com/0xkinno/usance</span><span>youtu.be/AOd1vgFhnrY</span></div><p class="tag">#CardanoHackathon  #AlwaysTrueHacks</p></div></div>`,
 ];
 const html = `<!doctype html><meta charset="utf-8"><style>
 @page{size:1280px 720px;margin:0}
