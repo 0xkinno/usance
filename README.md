@@ -1,5 +1,15 @@
 # Usance
 
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Cardano Preprod](https://img.shields.io/badge/Cardano-Preprod-2f6bff.svg)](https://usance-green.vercel.app)
+[![Aiken v1.1.24](https://img.shields.io/badge/Aiken-v1.1.24-6d28d9.svg)](https://aiken-lang.org)
+[![MeshJS](https://img.shields.io/badge/MeshJS-2.0-0033ad.svg)](https://meshjs.dev)
+[![Contracts Library](https://img.shields.io/badge/IOG-Contracts%20Library-0033ad.svg)](https://github.com/input-output-hk/contracts-library)
+[![Yaci DevKit](https://img.shields.io/badge/Yaci-DevKit-0e7490.svg)](https://devkit.yaci.xyz)
+[![Attacks refused on chain](https://img.shields.io/badge/attacks%20refused-15%2F15-16a34a.svg)](EVIDENCE.md)
+[![Aiken checks](https://img.shields.io/badge/aiken%20checks-890%20passing-16a34a.svg)](spec/usance.md)
+[![Live app](https://img.shields.io/badge/live%20app-usance--green.vercel.app-0a1a5c.svg)](https://usance-green.vercel.app)
+
 <p align="center"><img src="docs/screens/home-desktop.png" alt="Usance landing page" width="900"></p>
 
 **Sell your vesting without unlocking it.**
