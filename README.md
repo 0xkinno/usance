@@ -236,7 +236,7 @@ just frontend   # the web app on your machine, against preprod
 
 The app reads the chain through a relay. Set one of these in `frontend/.env` (copy [frontend/.env.example](frontend/.env.example)), or set nothing and it reads public Koios:
 
-- `DEMETER_BLOCKFROST_URL`, the full Demeter Blockfrost URL including your key
+- `DEMETER_BLOCKFROST_URL` and `DEMETER_API_KEY`, your Demeter Blockfrost port and its key (the relay sends the key as the `dmtr-api-key` header and never exposes it to the browser)
 - `BLOCKFROST_PROJECT_ID`, a Blockfrost preprod key
 
 The devnet scenario needs Yaci DevKit:
